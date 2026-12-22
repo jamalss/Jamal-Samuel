@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Afterglow • WFX-004 RC1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e1a;color:#fff;font:15px Arial,sans-serif;--ink:#fff7ef;--accent:#e9b9ff;--text:#21142f}
+main{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;padding:clamp(20px,4vw,60px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}header,footer,nav,button,aside{display:flex;align-items:center;justify-content:space-between;gap:14px}header,small,aside{font:bold 11px Arial;letter-spacing:.18em;text-transform:uppercase}header b{font-size:17px;letter-spacing:-.04em}b span,small{color:var(--accent)}section{text-align:center;align-self:center;padding:65px 0 86px}h1{font:italic clamp(56px,17vw,250px)/1 'Times New Roman',serif;letter-spacing:-.073em;margin:12px 0 26px;padding-right:.08em;color:#fff9f6}p{font-size:clamp(14px,1.4vw,20px);letter-spacing:.03em;margin:0 0 48px}
+button{border:none;color:inherit;background:none;cursor:pointer;font:inherit;border-radius:60px;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:6px}
+#cta{margin:auto;background:linear-gradient(165deg,white -50%,var(--ink) 48%,var(--accent) 160%);color:var(--text);width:224px;height:68px;justify-content:center;gap:23px;font:bold 19px Arial;box-shadow:inset 0 2px 4px #ffffffad,inset 0 -3px 5px #56295838;touch-action:none}#cta:active{transform:scale(.97)}svg{width:25px;transform:rotate(-16deg)}
+nav{gap:4px}nav button{width:44px;height:44px;justify-content:center}nav button:before{content:'';width:23px;height:23px;border-radius:50%;background:var(--sw)}nav button[aria-pressed=true]:before{outline:1px solid white;outline-offset:5px}footer{font-size:13px;color:#eee3fa}aside{gap:8px}#play{border:1px solid #ffffff60;padding:0 18px;height:44px}dialog{background:#21192e;color:white;text-align:center;border:1px solid #ffffff45;border-radius:24px;padding:34px}dialog::backdrop{background:#090419ae}dialog button{background:white;color:black;padding:12px 28px;margin:auto}dialog p{margin:20px auto}
+@media(max-width:760px){footer{display:grid;grid-template-columns:1fr auto;row-gap:12px}footer>div{grid-column:1/-1;grid-row:1;text-align:center}aside{flex-wrap:wrap;gap:0}header{font-size:9px}section{padding:54px 0 76px}h1{font-size:20vw}small{font-size:10px}#play{padding:0 12px}}
+</style>
+<main><canvas id=sky></canvas><canvas id=silk></canvas>
+<header><b><span>✳</span> JSMIL</b>WFX–004 &nbsp; / &nbsp; RC1</header>
+<section><small>Open-air music festival</small><h1>Afterglow</h1><p>Rodney Bay, Saint Lucia &nbsp;·&nbsp; 17 July 2027</p>
+<button id=cta>Get tickets <svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 2H28V8a3 3 0 0 0 0 6v6H2v-6a3 3 0 0 0 0-6Z"/><path d="M19 2v18" stroke-dasharray="3 2"/></svg></button></section>
+<footer><aside><nav aria-label="Button colour"></nav><output id=tone></output></aside><div id=hint>Move near the button or drag from it</div><button id=play>↻ &nbsp; Replay</button></footer>
+</main><dialog><small>Afterglow • Concept demo</small><h2>Ticket preview</h2><p>This fictional event has no tickets for sale.</p><form method=dialog><button>Close</button></form></dialog>
+<script>
+const main=document.querySelector('main'),dialog=document.querySelector('dialog'),motion=matchMedia('(prefers-reduced-motion: reduce)'),g=sky.getContext('2d'),c=silk.getContext('2d')
+const themes=[['Pearl','#fff9ed','#edbfff',277],['Lagoon','#8dffe8','#78c7ff',182],['Ember','#ffc489','#ff807e',15],['Orchid','#f4b6ff','#caa1ff',312]]
+let w,h,X,Y,theme,drag=null,moved=false,active=false,auto=0,frame=0,x=0,y=0,u=0,v=0,last=0
+function size(){
+w=main.clientWidth;h=main.clientHeight
+let d=Math.min(devicePixelRatio,2)
+for(let a of [sky,silk]){a.width=w*d;a.height=h*d;a.getContext('2d').scale(d,d)}
+let b=cta.getBoundingClientRect();X=w/2;Y=b.top-main.getBoundingClientRect().top+b.height/2
+let hue=theme[3],bg=g.createRadialGradient(w*.55,h*.7,0,w*.5,h*.55,w*.63+h*.38)
+bg.addColorStop(0,'hsl('+hue+' 55% 19%)');bg.addColorStop(1,'#060711');g.fillStyle=bg;g.fillRect(0,0,w,h)
+for(let k=0;k<3;k++){
+for(let i=0;i<240;i++){
+let t=i/240
+g.beginPath()
+for(let j=0;j<=150;j++){
+let a=j/150,b=k==0?.66+.14*Math.cos(a*7+2.5+t*1.4)+.21*t-.25*a:k==1?.79+.15*Math.sin(a*6-1.6+t*1.7)+.16*t:.02+.14*Math.sin(a*5+t)-.13*t
+g.lineTo(a*w,b*h)}
+g.strokeStyle='hsla('+(hue+55*Math.cos(t*4+k))+',95%,'+(47+30*t)+'%,'+(.025+.20*Math.pow(t,6))+')';g.lineWidth=i%8?1:2;g.stroke()
+}}
+let shade=g.createRadialGradient(X,h*.47,0,X,h*.47,w*.54);shade.addColorStop(0,'#090512e0');shade.addColorStop(1,'#09051210');g.fillStyle=shade;g.fillRect(0,0,w,h)
+for(let i=1;i<490;i++){g.fillStyle='#fff6';g.fillRect((i*137.53%100)/100*w,(i*i*1.359%100)/100*h,i%3*.7,i%3*.7)}
+}
+themes.forEach((s,i)=>{let a=document.createElement('button');a.setAttribute('aria-label',s[0]);a.style.setProperty('--sw',s[1]);document.querySelector('nav').append(a);a.onclick=()=>{theme=s;tone.value=s[0];for(let b of a.parentNode.children)b.setAttribute('aria-pressed',b===a);document.body.style.setProperty('--ink',s[1]);document.body.style.setProperty('--accent',s[2]);size()};if(!i)a.click()})
+new ResizeObserver(size).observe(main)
+function run(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(now){
+frame=0;c.clearRect(0,0,w,h)
+if(motion.matches)return
+let dt=Math.min(40,now-last);last=now
+if(auto){let t=(now-auto)/2350;if(t>=1){auto=0;active=false}else{active=true;u=Math.sin(t*6.28)*Math.min(w*.39,270);v=Math.sin(t*3.14)*(85+76*Math.cos(t*6.28)**2)}}
+let f=1-Math.exp(-dt/(active?58:105))
+x+=((active?u:0)-x)*f;y+=((active?v:0)-y)*f
+let ax=Math.max(-78,Math.min(78,x*.84)),dx=x-ax,len=Math.hypot(dx,y)
+if(len>22){
+c.save();c.translate(X+ax,Y);c.rotate(Math.atan2(y,dx))
+let amount=Math.min(1,(len-22)/65),bend=Math.sin(now*.004)*Math.min(14,len*.1)+Math.max(-22,Math.min(22,(u-x)*.15))*Number(active)
+for(let i=0;i<8;i++){
+let p=i-3.5,phase=i*2.4+now*.003
+let grad=c.createLinearGradient(0,0,len,0);grad.addColorStop(0,theme[1]);grad.addColorStop(.46,theme[2]);grad.addColorStop(.83,i%2?'white':theme[1]);grad.addColorStop(1,theme[2])
+c.fillStyle=grad;c.beginPath()
+for(let j=0;j<=100;j++){
+let t=j<=50?j/50:2-j/50,s=Math.sin(Math.PI*t),r=amount*(i===0?26*(1-t)**5+3+4*t**12:1.1+3*(1-t)**3+.7*Math.cos(phase+t*7))
+let mid=s*(bend+amount*(i===0?0:p*4+7*Math.sin(phase+t*5)))
+c.lineTo(t*len,mid+(j<=50?r:-r))}
+c.fill()
+}
+for(let i=0;i<6;i++){let t=(now*.00052+i/6)%1;c.beginPath();c.arc(len*t,Math.sin(t*Math.PI)*(bend+(i%2?1:-1)*(19+i*2)),amount*(1+i%3)*Math.sin(t*Math.PI),0,7);c.fill()}
+c.beginPath();c.arc(len,0,7*amount,0,7);c.fill();c.restore()
+}
+if(auto||(!active&&Math.hypot(x,y)>1)||(active&&(len>22||Math.hypot(u-x,v-y)>1)))run()
+}
+function stop(){active=false;auto=0;run()}
+function point(e){let b=main.getBoundingClientRect();u=e.clientX-b.left-X;v=e.clientY-b.top-Y;active=drag!==null||Math.hypot(Math.max(0,Math.abs(u)-78),v)<265;run()}
+let sx,sy
+cta.onpointerdown=e=>{auto=0;moved=false;drag=e.pointerId;sx=e.clientX;sy=e.clientY;cta.setPointerCapture(drag);point(e)}
+main.onpointermove=e=>{if(drag!==null&&e.pointerId===drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)moved=true;point(e)}else if(e.pointerType==='mouse'&&!auto)point(e)}
+cta.onlostpointercapture=()=>{drag=null;stop()}
+main.onpointerleave=()=>{if(drag===null&&!auto)stop()}
+cta.onclick=e=>{if(!e.detail||!moved){stop();dialog.showModal()}}
+play.onclick=()=>{auto=performance.now();run()}
+function reduced(){play.hidden=motion.matches;play.style.display=motion.matches?'none':'flex';hint.textContent=motion.matches?'Reduced motion · Tap to preview tickets':'Move near the button or drag from it';stop()}
+motion.onchange=reduced;reduced();if(!motion.matches)play.click()
+</script></html>
