@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Content Security Policy. Scoped to what this page really loads: Bootstrap CSS (jsDelivr), Font Awesome CSS (cdnjs), Google Fonts.
+       No third-party scripts. 'unsafe-inline' is still required for the page's own inline script/style and onclick handlers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- NOTE: browsers ignore the next two as <meta>; they only take effect as real HTTP headers (Cloudflare Transform Rule, security.txt Section 11). Kept per standard. -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+
+  <title>Elara Voss — Abstract Artist | Original Paintings</title>
+  <meta name="description" content="Concept demo: Elara Voss is a fictional abstract artist. A sample gallery of original paintings, custom commissions and a WhatsApp enquiry flow.">
+  <!-- DEMO PAGE: noindex is deliberate. Switch to "index, follow" only when this becomes a real client's live site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.jamalsamuel.online/demo-products/elara-voss-artist.html">
+  <meta name="theme-color" content="#2152C9">
+
+  <!-- Favicon set (EV monogram placeholder: replace with the real artist's mark) + web manifest -->
+  <link rel="icon" type="image/x-icon" href="images/elara-voss/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/elara-voss/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/elara-voss/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/elara-voss/apple-touch-icon.png">
+  <link rel="manifest" href="images/elara-voss/site.webmanifest">
+
+  <!-- Open Graph / Twitter (image is a composed 1200x630 card, not a raw crop) -->
+  <meta property="og:title" content="Elara Voss — Abstract Artist (concept demo)">
+  <meta property="og:description" content="Concept demo of an abstract artist website: original paintings, custom commissions and WhatsApp enquiries. Where emotion becomes colour.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.jamalsamuel.online/demo-products/elara-voss-artist.html">
+  <meta property="og:image" content="https://www.jamalsamuel.online/demo-products/images/elara-voss/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elara Voss, abstract artist: the words "Where emotion becomes colour" over a dark navy abstract painting with gold brush strokes. Concept demo.">
+  <meta property="og:site_name" content="Elara Voss (concept demo)">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elara Voss — Abstract Artist (concept demo)">
+  <meta name="twitter:description" content="Concept demo of an abstract artist website: original paintings, custom commissions and WhatsApp enquiries. Where emotion becomes colour.">
+  <meta name="twitter:image" content="https://www.jamalsamuel.online/demo-products/images/elara-voss/og-image.jpg">
+
+  <!-- Structured data: deliberately minimal and truthful. This is a concept demo, so NO LocalBusiness/Person/Offer/FAQ data is claimed for a fictional artist. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Elara Voss — Abstract Artist (concept demo)",
+    "url": "https://www.jamalsamuel.online/demo-products/elara-voss-artist.html",
+    "description": "Concept demo: Elara Voss is a fictional abstract artist. A sample gallery of original paintings, custom commissions and a WhatsApp enquiry flow.",
+    "inLanguage": "en",
+    "creator": { "@type": "Person", "name": "Jamal Samuel", "url": "https://www.jamalsamuel.online/" }
+  }
+  </script>
+
+  <!-- Theme set before first paint so daytime visitors never see a dark flash. Mirrors the logic in the main script below. -->
+  <script>
+    try {
+      var t = localStorage.getItem('ev-theme');
+      if (t !== 'light' && t !== 'dark') { var hr = new Date().getHours(); t = (hr >= 6 && hr < 18) ? 'light' : 'dark'; }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Bootstrap 5.3.8 (SRI verified against official getbootstrap.com download page) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- Google Fonts — deferred -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Archivo:wdth,wght@62..125,800..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Archivo:wdth,wght@62..125,800..900&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Font Awesome 6.5.1 — deferred (SRI verified) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+
+  <!-- AOS 2.3.4 is self-hosted below (inlined from verified npm source) — no reliably-confirmed public SRI hash existed for the CDN copy, so the dependency was removed rather than shipped unverified -->
+
+  <!-- Demo disclaimer banner + layout offsets (banner height is measured by script so nav/hero never collide with it) -->
+  <style>
+    :root { --pill-h: 2.7rem; --nav-h: 5.6rem; }
+    @media (max-width: 767px) { :root { --pill-h: 4.4rem; } }
+    .demo-pill {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9500;
+      background: #F0A81C;
+      color: #0E1B3D;
+      text-align: center;
+      font-family: 'Jost', Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      padding: 0.5rem 1rem;
+    }
+    .demo-pill a { color: #0E1B3D; text-decoration: underline; }
+    html { scroll-padding-top: calc(var(--pill-h) + 4.5rem); }
+    body { padding-top: var(--pill-h); }
+    @media (max-width: 575px) { .demo-pill { font-size: 0.66rem; padding: 0.45rem 0.7rem; } }
+  </style>
+
+  <style>
+    /* ================================================
+       CSS VARIABLES — DARK / LIGHT THEMING
+    ================================================ */
+    /* "Ultramarine Studio" — ultramarine (links, tags) / poppy (CTA buttons) / marigold (rules, prices, highlights).
+       Every text pair below was measured against WCAG AA (4.5:1 text, 3:1 UI). Dark is the default; light is time-of-day / toggle. */
+    :root {
+      --primary:     #2152C9;
+      --bg:          #0E1B3D;
+      --surface:     #132450;
+      --surface-2:   #1A3068;
+      --text:        #F5F1E8;
+      --text-muted:  #B4C0DD;
+      --accent:      #6C96FF;   /* ultramarine, light variant for dark backgrounds */
+      --accent-2:    #F0A81C;   /* hover colour: marigold */
+      --on-accent:   #0E1B3D;   /* text that sits ON an accent fill */
+      --gold:        #F0A81C;   /* marigold: decorative rules, prices, eyebrow */
+      --cta:         #D43D2A;   /* poppy: primary button fill (white text = 4.67:1) */
+      --cta-hover:   #B5321F;
+      --border:      rgba(255,255,255,0.14);
+      --field-border:#7F94CC;   /* form control boundary, >=3:1 (WCAG 1.4.11) */
+      --error:       #FFB4A8;
+      --radius:      3px;
+      --transition:  0.3s ease;
+    }
+
+    [data-theme="light"] {
+      --bg:          #FBF8F2;
+      --surface:     #FFFFFF;
+      --surface-2:   #F1ECE0;
+      --text:        #1D2433;
+      --text-muted:  #4D5873;
+      --accent:      #2152C9;
+      --accent-2:    #173A9B;
+      --on-accent:   #FFFFFF;
+      --border:      rgba(14,27,61,0.16);
+      --field-border:#6A7694;
+      --error:       #B3261E;
+    }
+
+    /* ================================================
+       BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', 'Arial', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.75;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      font-display: swap;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cormorant Garant', Georgia, serif;
+      font-display: swap;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--accent-2); }
+    img { max-width: 100%; display: block; }
+
+    /* Global keyboard focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ================================================
+       SKIP LINK (ACCESSIBILITY)
+    ================================================ */
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.5rem 1.2rem;
+      font-size: 0.8rem;
+      font-family: 'Jost', sans-serif;
+      border-radius: 4px;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0.7rem; color: var(--on-accent); }
+
+    /* ================================================
+       NAVBAR
+    ================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.6rem 0;
+      background: transparent;
+      transition: background 0.4s ease, padding 0.3s ease, backdrop-filter 0.4s ease;
+    }
+    .site-nav.scrolled {
+      background: rgba(14,27,61,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .site-nav.scrolled {
+      background: rgba(251,248,242,0.94);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .nav-brand:hover { color: var(--text); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .theme-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all var(--transition);
+    }
+    .theme-toggle-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .menu-toggle {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+    .mobile-nav {
+      display: none;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.7rem 1.5rem;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--text); }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--cta);   /* class name kept (.btn-gold) to avoid churn; fill is now poppy */
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.9rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-gold:hover { background: var(--cta-hover); color: #fff; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: rgba(240,236,230,0.85);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.9rem;
+      border: 1px solid rgba(240,236,230,0.25);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-ghost:hover { border-color: rgba(240,236,230,0.7); color: #f0ece6; }
+
+    /* ================================================
+       HERO (alternative) — IMAGE ACCORDION spelling C-O-L-O-U-R.
+       Six photo strips. Hover/focus/tap one: it stretches open to full colour with title + details,
+       the others squeeze (still blue-toned) and the giant letter on the open strip swells and widens.
+       Timing measured from the reference video: exponential ease-out, time constant ~0.11 s (settles in ~0.5 s).
+    ================================================ */
+    .hero { position: relative; padding-top: var(--nav-h); background: var(--bg); overflow: hidden; }
+    .acc {
+      --H: 620px;                                   /* stage height, kept in sync by JS (used by the no-JS fallback too) */
+      display: flex; margin: 0; padding: 0; list-style: none;
+      height: max(480px, calc(100vh - var(--pill-h) - var(--nav-h) - 4.9rem));
+      height: max(480px, calc(100svh - var(--pill-h) - var(--nav-h) - 4.9rem));
+      max-height: 1000px;
+    }
+    .acc-item {
+      --p: 0;                                       /* 0 = collapsed/rest, 1 = fully open (set by JS every frame) */
+      position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
+      background: var(--surface-2); isolation: isolate;
+      box-shadow: inset -1px 0 0 rgba(245,241,232,0.45);
+    }
+    .acc-item:last-child { box-shadow: none; }
+    .acc-media, .acc-media picture, .acc-media img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .acc-media img { object-fit: cover; filter: grayscale(clamp(0, calc(1 - var(--p) * 1.5), 1)) contrast(1.05) brightness(calc(1.12 - var(--p) * 0.12)); }
+    /* blue duotone on collapsed strips. Step 1: multiply caps the highlights at a mid ultramarine.
+       Step 2: a screen-blended navy "lift" turns pure black into deep blue (not black), so dark paintings still read as photographs. */
+    .acc-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, #3366E8 0%, #2A5BDB 50%, #2152C9 100%); mix-blend-mode: multiply;
+      opacity: clamp(0, calc(1 - var(--p) * 1.4), 1); }
+    .acc-lift { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, #2B4FAE 0%, #1F3C8C 100%); mix-blend-mode: screen;
+      opacity: clamp(0, calc(0.62 - var(--p) * 1.0), 0.62); }
+    .acc-item::before, .acc-item::after { content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+    .acc-item::before { top: 0; height: 62%;                      /* top scrim keeps the title + details readable on any painting */
+      background: linear-gradient(to bottom, rgba(14,27,61,0.80) 0%, rgba(14,27,61,0.56) 42%, rgba(14,27,61,0) 100%);
+      opacity: max(clamp(0, calc(var(--p) * 1.6 - 0.3), 1), clamp(0, calc(0.62 - var(--p) * 2), 0.62)); }
+    .acc-item::after { bottom: 0; height: 50%;                    /* bottom scrim behind the big letters */
+      background: linear-gradient(to top, rgba(14,27,61,0.72) 0%, rgba(14,27,61,0.30) 55%, rgba(14,27,61,0) 100%); }
+
+    .acc-vlabel {                                  /* collapsed strips: title written upward, like the reference's elevation figures */
+      position: absolute; z-index: 3; top: clamp(14px, 2.4vh, 26px); left: 50%;
+      writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap;
+      font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+      opacity: clamp(0, calc(1 - var(--p) * 3), 1); pointer-events: none;
+    }
+    .acc-info {
+      position: absolute; z-index: 3; left: 0; top: 0; width: var(--aw, 520px); max-width: 100%;
+      padding: clamp(16px, 2.4vw, 36px); color: #fff; pointer-events: none;
+      opacity: clamp(0, calc(var(--p) * 2.4 - 1.3), 1);
+      transform: translateY(calc((1 - var(--p)) * 16px));
+    }
+    .acc-title { margin: 0; font-family: 'Archivo', 'Arial Black', sans-serif; font-weight: 800; font-stretch: 100%;
+      font-size: clamp(1.7rem, 3.5vw, 3.3rem); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+    .acc-meta { margin: 0.75rem 0 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(0.84rem, 1.05vw, 1rem); line-height: 1.55; color: #fff; }
+    .acc-meta span { display: block; }
+
+    .acc-letter {
+      position: absolute; z-index: 3; left: 50%; bottom: 1.6%;
+      font-family: 'Archivo', 'Arial Black', Impact, sans-serif; font-weight: 900; line-height: 0.78;
+      font-size: calc(var(--H) * 0.17); font-stretch: 72%;
+      color: #F5F1E8; text-shadow: 0 0 1px rgba(14,27,61,0.8), 0 3px 14px rgba(14,27,61,0.55), 0 0 48px rgba(14,27,61,0.5);   /* dark halo keeps the big letters crisp even over pale paintings */
+      transform: translateX(-50%) scaleX(var(--sx, 1)); transform-origin: 50% 100%;
+      white-space: nowrap; pointer-events: none; user-select: none; -webkit-user-select: none;
+    }
+    /* one transparent button covers each strip: the single, keyboard-reachable control */
+    .acc-hit { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; }
+    .acc-hit:focus-visible { outline: 3px solid var(--gold); outline-offset: -7px; }
+    .acc-hint { margin: 0; height: 4.9rem; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 1rem;
+      font-family: 'Jost', sans-serif; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--text-muted); }
+    .acc-hint .h-touch { display: none; }
+    @media (hover: none) { .acc-hint .h-hover { display: none; } .acc-hint .h-touch { display: inline; } }
+    .acc:not(.ready) { visibility: hidden; }
+
+    @media (max-width: 820px) {
+      .acc-hint { padding: 0 4.8rem 0 1rem; font-size: 0.78rem; line-height: 1.4; }   /* keep clear of the fixed WhatsApp button */
+      .acc-vlabel { font-size: 0.68rem; letter-spacing: 0.12em; }
+      .acc-title { font-size: clamp(1.35rem, 6.4vw, 1.9rem); }
+      .acc-meta { font-size: 0.78rem; margin-top: 0.5rem; }
+      .acc-info { padding: 14px 12px; }
+    }
+
+    /* ================================================
+       SHARED SECTION STYLES
+    ================================================ */
+    .section-pad { padding: 7rem 0; }
+
+    .tag-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--text);
+    }
+    .section-heading em { font-style: italic; }
+
+    .rule {
+      width: 38px; height: 2px;
+      background: var(--gold);
+      margin: 1.4rem 0;
+    }
+
+    /* ================================================
+       GALLERY
+    ================================================ */
+    #gallery { background: var(--bg); }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-pill {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--text-muted); }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* CSS Masonry via columns */
+    .masonry {
+      columns: 3;
+      column-gap: 10px;
+    }
+    @media (max-width: 991px) { .masonry { columns: 2; } }
+    @media (max-width: 575px) { .masonry { columns: 1; } }
+
+    .art-card {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .art-card.hidden { display: none; }
+
+    .art-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      object-fit: cover;
+    }
+    .art-card:hover img { transform: scale(1.05); }
+
+    .art-card-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.1rem;
+    }
+    .art-card:hover .art-card-veil,
+    .art-card:focus-visible .art-card-veil { opacity: 1; }
+
+    .art-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 0.15rem;
+    }
+    .art-detail {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.07em;
+    }
+
+    .art-status {
+      position: absolute;
+      top: 0.8rem; right: 0.8rem;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 100px;
+    }
+    .st-available  { background: #1F6B3F; color: #D6FBE3; }
+    .st-sold       { background: #7A1F1F; color: #FFD6D6; }
+    .st-commission { background: #1D3F9E; color: #DCE6FF; }
+
+    /* ================================================
+       LIGHTBOX
+    ================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4,4,4,0.97);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-wrap {
+      position: relative;
+      max-width: 88vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+    .lb-caption {
+      margin-top: 1.1rem;
+      text-align: center;
+    }
+    .lb-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #f0ece6;
+    }
+    .lb-meta {
+      font-size: 0.72rem;
+      color: rgba(240,236,230,0.72);
+      letter-spacing: 0.09em;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 1.4rem; right: 1.4rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.6);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%; transform: translateY(-50%);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.55);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .lb-prev { left: 1.5rem; }
+    .lb-next { right: 1.5rem; }
+
+    /* Swipe-only on mobile — hide nav buttons */
+    @media (max-width: 575px) { .lb-nav { display: none; } }
+
+    /* ================================================
+       ABOUT
+    ================================================ */
+    #about { background: var(--surface); }
+
+    .about-photo-frame {
+      position: relative;
+      padding-bottom: 2.5rem;
+      padding-right: 2.5rem;
+    }
+    .about-photo-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: var(--radius);
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 72%; height: 72%;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      opacity: 0.22;
+    }
+
+    .about-stats-row {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 767px) {
+      .about-photo-frame { padding-right: 1.5rem; padding-bottom: 1.5rem; }
+      .about-photo-frame::after { display: none; }
+    }
+
+    /* ================================================
+       COMMISSION
+    ================================================ */
+    #commission { background: var(--bg); }
+
+    .step-row {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      margin-bottom: 2.8rem;
+    }
+    .step-num {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1;
+      min-width: 56px;
+      color: var(--border);
+      transition: color 0.3s ease;
+    }
+    .step-row:hover .step-num { color: var(--accent); }
+    .step-body h4 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .step-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .commission-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.6rem;
+    }
+    .commission-box h3 {
+      font-size: 1.7rem;
+      font-weight: 300;
+      margin-bottom: 0.7rem;
+    }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================================================
+       FAQ
+    ================================================ */
+    #faq { background: var(--surface); }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-trigger {
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 1.35rem 0;
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color var(--transition);
+    }
+    .faq-trigger:hover { color: var(--accent); }
+    .faq-icon {
+      font-size: 0.7rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-trigger.open .faq-icon { transform: rotate(45deg); }
+    .faq-body {
+      display: none;
+      padding-bottom: 1.35rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+    .faq-body.show { display: block; }
+
+    /* ================================================
+       CONTACT
+    ================================================ */
+    #contact { background: var(--bg); }
+
+    .contact-field {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--field-border);
+      color: var(--text);
+      padding: 0.95rem 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color var(--transition);
+      margin-bottom: 0.9rem;
+      display: block;
+    }
+    .contact-field::placeholder { color: var(--text-muted); }
+    .contact-field:focus { border-color: var(--accent); }
+    .contact-field[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+    textarea.contact-field { min-height: 130px; resize: vertical; }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .contact-value {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    site-footer { display: block; }
+    .footer-wrap {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .footer-nav a {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.2rem 0;
+      transition: color var(--transition);
+    }
+    .footer-nav a:hover { color: var(--text); }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      transition: all var(--transition);
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .credit-line {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+    .credit-line a { color: var(--accent); }
+
+    /* ================================================
+       WHATSAPP FLOAT
+    ================================================ */
+    .wa-float {
+      position: fixed;
+      bottom: 1.8rem; right: 1.8rem;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      color: #fff;
+      z-index: 800;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.28);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .wa-float:hover { transform: scale(1.1); color: #fff; box-shadow: 0 6px 28px rgba(37,211,102,0.48); }
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      background: #25D366;
+      border-radius: 50%;
+      z-index: -1;
+      animation: waPulse 2.8s ease-out infinite;
+    }
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+
+    /* ================================================
+       RESPONSIVE MISC
+    ================================================ */
+    @media (max-width: 767px) {
+      .section-pad { padding: 5rem 0; }
+      .btn-gold, .btn-ghost { width: 100%; justify-content: center; text-align: center; }
+      .commission-box { padding: 1.8rem; }
+    }
+
+    /* Page-load fade */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    body { animation: fadeIn 0.5s ease; }
+
+  </style>
+
+  <!-- AOS 2.3.4 CSS — self-hosted (verified from npm registry, not CDN) -->
+  <style>
+[data-aos][data-aos][data-aos-duration="50"],body[data-aos-duration="50"] [data-aos]{transition-duration:50ms}[data-aos][data-aos][data-aos-delay="50"],body[data-aos-delay="50"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="50"].aos-animate,body[data-aos-delay="50"] [data-aos].aos-animate{transition-delay:50ms}[data-aos][data-aos][data-aos-duration="100"],body[data-aos-duration="100"] [data-aos]{transition-duration:.1s}[data-aos][data-aos][data-aos-delay="100"],body[data-aos-delay="100"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="100"].aos-animate,body[data-aos-delay="100"] [data-aos].aos-animate{transition-delay:.1s}[data-aos][data-aos][data-aos-duration="150"],body[data-aos-duration="150"] [data-aos]{transition-duration:.15s}[data-aos][data-aos][data-aos-delay="150"],body[data-aos-delay="150"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="150"].aos-animate,body[data-aos-delay="150"] [data-aos].aos-animate{transition-delay:.15s}[data-aos][data-aos][data-aos-duration="200"],body[data-aos-duration="200"] [data-aos]{transition-duration:.2s}[data-aos][data-aos][data-aos-delay="200"],body[data-aos-delay="200"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="200"].aos-animate,body[data-aos-delay="200"] [data-aos].aos-animate{transition-delay:.2s}[data-aos][data-aos][data-aos-duration="250"],body[data-aos-duration="250"] [data-aos]{transition-duration:.25s}[data-aos][data-aos][data-aos-delay="250"],body[data-aos-delay="250"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="250"].aos-animate,body[data-aos-delay="250"] [data-aos].aos-animate{transition-delay:.25s}[data-aos][data-aos][data-aos-duration="300"],body[data-aos-duration="300"] [data-aos]{transition-duration:.3s}[data-aos][data-aos][data-aos-delay="300"],body[data-aos-delay="300"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="300"].aos-animate,body[data-aos-delay="300"] [data-aos].aos-animate{transition-delay:.3s}[data-aos][data-aos][data-aos-duration="350"],body[data-aos-duration="350"] [data-aos]{transition-duration:.35s}[data-aos][data-aos][data-aos-delay="350"],body[data-aos-delay="350"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="350"].aos-animate,body[data-aos-delay="350"] [data-aos].aos-animate{transition-delay:.35s}[data-aos][data-aos][data-aos-duration="400"],body[data-aos-duration="400"] [data-aos]{transition-duration:.4s}[data-aos][data-aos][data-aos-delay="400"],body[data-aos-delay="400"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="400"].aos-animate,body[data-aos-delay="400"] [data-aos].aos-animate{transition-delay:.4s}[data-aos][data-aos][data-aos-duration="450"],body[data-aos-duration="450"] [data-aos]{transition-duration:.45s}[data-aos][data-aos][data-aos-delay="450"],body[data-aos-delay="450"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="450"].aos-animate,body[data-aos-delay="450"] [data-aos].aos-animate{transition-delay:.45s}[data-aos][data-aos][data-aos-duration="500"],body[data-aos-duration="500"] [data-aos]{transition-duration:.5s}[data-aos][data-aos][data-aos-delay="500"],body[data-aos-delay="500"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="500"].aos-animate,body[data-aos-delay="500"] [data-aos].aos-animate{transition-delay:.5s}[data-aos][data-aos][data-aos-duration="550"],body[data-aos-duration="550"] [data-aos]{transition-duration:.55s}[data-aos][data-aos][data-aos-delay="550"],body[data-aos-delay="550"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="550"].aos-animate,body[data-aos-delay="550"] [data-aos].aos-animate{transition-delay:.55s}[data-aos][data-aos][data-aos-duration="600"],body[data-aos-duration="600"] [data-aos]{transition-duration:.6s}[data-aos][data-aos][data-aos-delay="600"],body[data-aos-delay="600"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="600"].aos-animate,body[data-aos-delay="600"] [data-aos].aos-animate{transition-delay:.6s}[data-aos][data-aos][data-aos-duration="650"],body[data-aos-duration="650"] [data-aos]{transition-duration:.65s}[data-aos][data-aos][data-aos-delay="650"],body[data-aos-delay="650"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="650"].aos-animate,body[data-aos-delay="650"] [data-aos].aos-animate{transition-delay:.65s}[data-aos][data-aos][data-aos-duration="700"],body[data-aos-duration="700"] [data-aos]{transition-duration:.7s}[data-aos][data-aos][data-aos-delay="700"],body[data-aos-delay="700"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="700"].aos-animate,body[data-aos-delay="700"] [data-aos].aos-animate{transition-delay:.7s}[data-aos][data-aos][data-aos-duration="750"],body[data-aos-duration="750"] [data-aos]{transition-duration:.75s}[data-aos][data-aos][data-aos-delay="750"],body[data-aos-delay="750"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="750"].aos-animate,body[data-aos-delay="750"] [data-aos].aos-animate{transition-delay:.75s}[data-aos][data-aos][data-aos-duration="800"],body[data-aos-duration="800"] [data-aos]{transition-duration:.8s}[data-aos][data-aos][data-aos-delay="800"],body[data-aos-delay="800"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="800"].aos-animate,body[data-aos-delay="800"] [data-aos].aos-animate{transition-delay:.8s}[data-aos][data-aos][data-aos-duration="850"],body[data-aos-duration="850"] [data-aos]{transition-duration:.85s}[data-aos][data-aos][data-aos-delay="850"],body[data-aos-delay="850"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="850"].aos-animate,body[data-aos-delay="850"] [data-aos].aos-animate{transition-delay:.85s}[data-aos][data-aos][data-aos-duration="900"],body[data-aos-duration="900"] [data-aos]{transition-duration:.9s}[data-aos][data-aos][data-aos-delay="900"],body[data-aos-delay="900"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="900"].aos-animate,body[data-aos-delay="900"] [data-aos].aos-animate{transition-delay:.9s}[data-aos][data-aos][data-aos-duration="950"],body[data-aos-duration="950"] [data-aos]{transition-duration:.95s}[data-aos][data-aos][data-aos-delay="950"],body[data-aos-delay="950"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="950"].aos-animate,body[data-aos-delay="950"] [data-aos].aos-animate{transition-delay:.95s}[data-aos][data-aos][data-aos-duration="1000"],body[data-aos-duration="1000"] [data-aos]{transition-duration:1s}[data-aos][data-aos][data-aos-delay="1000"],body[data-aos-delay="1000"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1000"].aos-animate,body[data-aos-delay="1000"] [data-aos].aos-animate{transition-delay:1s}[data-aos][data-aos][data-aos-duration="1050"],body[data-aos-duration="1050"] [data-aos]{transition-duration:1.05s}[data-aos][data-aos][data-aos-delay="1050"],body[data-aos-delay="1050"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1050"].aos-animate,body[data-aos-delay="1050"] [data-aos].aos-animate{transition-delay:1.05s}[data-aos][data-aos][data-aos-duration="1100"],body[data-aos-duration="1100"] [data-aos]{transition-duration:1.1s}[data-aos][data-aos][data-aos-delay="1100"],body[data-aos-delay="1100"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1100"].aos-animate,body[data-aos-delay="1100"] [data-aos].aos-animate{transition-delay:1.1s}[data-aos][data-aos][data-aos-duration="1150"],body[data-aos-duration="1150"] [data-aos]{transition-duration:1.15s}[data-aos][data-aos][data-aos-delay="1150"],body[data-aos-delay="1150"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1150"].aos-animate,body[data-aos-delay="1150"] [data-aos].aos-animate{transition-delay:1.15s}[data-aos][data-aos][data-aos-duration="1200"],body[data-aos-duration="1200"] [data-aos]{transition-duration:1.2s}[data-aos][data-aos][data-aos-delay="1200"],body[data-aos-delay="1200"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1200"].aos-animate,body[data-aos-delay="1200"] [data-aos].aos-animate{transition-delay:1.2s}[data-aos][data-aos][data-aos-duration="1250"],body[data-aos-duration="1250"] [data-aos]{transition-duration:1.25s}[data-aos][data-aos][data-aos-delay="1250"],body[data-aos-delay="1250"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1250"].aos-animate,body[data-aos-delay="1250"] [data-aos].aos-animate{transition-delay:1.25s}[data-aos][data-aos][data-aos-duration="1300"],body[data-aos-duration="1300"] [data-aos]{transition-duration:1.3s}[data-aos][data-aos][data-aos-delay="1300"],body[data-aos-delay="1300"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1300"].aos-animate,body[data-aos-delay="1300"] [data-aos].aos-animate{transition-delay:1.3s}[data-aos][data-aos][data-aos-duration="1350"],body[data-aos-duration="1350"] [data-aos]{transition-duration:1.35s}[data-aos][data-aos][data-aos-delay="1350"],body[data-aos-delay="1350"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1350"].aos-animate,body[data-aos-delay="1350"] [data-aos].aos-animate{transition-delay:1.35s}[data-aos][data-aos][data-aos-duration="1400"],body[data-aos-duration="1400"] [data-aos]{transition-duration:1.4s}[data-aos][data-aos][data-aos-delay="1400"],body[data-aos-delay="1400"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1400"].aos-animate,body[data-aos-delay="1400"] [data-aos].aos-animate{transition-delay:1.4s}[data-aos][data-aos][data-aos-duration="1450"],body[data-aos-duration="1450"] [data-aos]{transition-duration:1.45s}[data-aos][data-aos][data-aos-delay="1450"],body[data-aos-delay="1450"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1450"].aos-animate,body[data-aos-delay="1450"] [data-aos].aos-animate{transition-delay:1.45s}[data-aos][data-aos][data-aos-duration="1500"],body[data-aos-duration="1500"] [data-aos]{transition-duration:1.5s}[data-aos][data-aos][data-aos-delay="1500"],body[data-aos-delay="1500"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1500"].aos-animate,body[data-aos-delay="1500"] [data-aos].aos-animate{transition-delay:1.5s}[data-aos][data-aos][data-aos-duration="1550"],body[data-aos-duration="1550"] [data-aos]{transition-duration:1.55s}[data-aos][data-aos][data-aos-delay="1550"],body[data-aos-delay="1550"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1550"].aos-animate,body[data-aos-delay="1550"] [data-aos].aos-animate{transition-delay:1.55s}[data-aos][data-aos][data-aos-duration="1600"],body[data-aos-duration="1600"] [data-aos]{transition-duration:1.6s}[data-aos][data-aos][data-aos-delay="1600"],body[data-aos-delay="1600"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1600"].aos-animate,body[data-aos-delay="1600"] [data-aos].aos-animate{transition-delay:1.6s}[data-aos][data-aos][data-aos-duration="1650"],body[data-aos-duration="1650"] [data-aos]{transition-duration:1.65s}[data-aos][data-aos][data-aos-delay="1650"],body[data-aos-delay="1650"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1650"].aos-animate,body[data-aos-delay="1650"] [data-aos].aos-animate{transition-delay:1.65s}[data-aos][data-aos][data-aos-duration="1700"],body[data-aos-duration="1700"] [data-aos]{transition-duration:1.7s}[data-aos][data-aos][data-aos-delay="1700"],body[data-aos-delay="1700"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1700"].aos-animate,body[data-aos-delay="1700"] [data-aos].aos-animate{transition-delay:1.7s}[data-aos][data-aos][data-aos-duration="1750"],body[data-aos-duration="1750"] [data-aos]{transition-duration:1.75s}[data-aos][data-aos][data-aos-delay="1750"],body[data-aos-delay="1750"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1750"].aos-animate,body[data-aos-delay="1750"] [data-aos].aos-animate{transition-delay:1.75s}[data-aos][data-aos][data-aos-duration="1800"],body[data-aos-duration="1800"] [data-aos]{transition-duration:1.8s}[data-aos][data-aos][data-aos-delay="1800"],body[data-aos-delay="1800"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1800"].aos-animate,body[data-aos-delay="1800"] [data-aos].aos-animate{transition-delay:1.8s}[data-aos][data-aos][data-aos-duration="1850"],body[data-aos-duration="1850"] [data-aos]{transition-duration:1.85s}[data-aos][data-aos][data-aos-delay="1850"],body[data-aos-delay="1850"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1850"].aos-animate,body[data-aos-delay="1850"] [data-aos].aos-animate{transition-delay:1.85s}[data-aos][data-aos][data-aos-duration="1900"],body[data-aos-duration="1900"] [data-aos]{transition-duration:1.9s}[data-aos][data-aos][data-aos-delay="1900"],body[data-aos-delay="1900"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1900"].aos-animate,body[data-aos-delay="1900"] [data-aos].aos-animate{transition-delay:1.9s}[data-aos][data-aos][data-aos-duration="1950"],body[data-aos-duration="1950"] [data-aos]{transition-duration:1.95s}[data-aos][data-aos][data-aos-delay="1950"],body[data-aos-delay="1950"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="1950"].aos-animate,body[data-aos-delay="1950"] [data-aos].aos-animate{transition-delay:1.95s}[data-aos][data-aos][data-aos-duration="2000"],body[data-aos-duration="2000"] [data-aos]{transition-duration:2s}[data-aos][data-aos][data-aos-delay="2000"],body[data-aos-delay="2000"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2000"].aos-animate,body[data-aos-delay="2000"] [data-aos].aos-animate{transition-delay:2s}[data-aos][data-aos][data-aos-duration="2050"],body[data-aos-duration="2050"] [data-aos]{transition-duration:2.05s}[data-aos][data-aos][data-aos-delay="2050"],body[data-aos-delay="2050"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2050"].aos-animate,body[data-aos-delay="2050"] [data-aos].aos-animate{transition-delay:2.05s}[data-aos][data-aos][data-aos-duration="2100"],body[data-aos-duration="2100"] [data-aos]{transition-duration:2.1s}[data-aos][data-aos][data-aos-delay="2100"],body[data-aos-delay="2100"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2100"].aos-animate,body[data-aos-delay="2100"] [data-aos].aos-animate{transition-delay:2.1s}[data-aos][data-aos][data-aos-duration="2150"],body[data-aos-duration="2150"] [data-aos]{transition-duration:2.15s}[data-aos][data-aos][data-aos-delay="2150"],body[data-aos-delay="2150"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2150"].aos-animate,body[data-aos-delay="2150"] [data-aos].aos-animate{transition-delay:2.15s}[data-aos][data-aos][data-aos-duration="2200"],body[data-aos-duration="2200"] [data-aos]{transition-duration:2.2s}[data-aos][data-aos][data-aos-delay="2200"],body[data-aos-delay="2200"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2200"].aos-animate,body[data-aos-delay="2200"] [data-aos].aos-animate{transition-delay:2.2s}[data-aos][data-aos][data-aos-duration="2250"],body[data-aos-duration="2250"] [data-aos]{transition-duration:2.25s}[data-aos][data-aos][data-aos-delay="2250"],body[data-aos-delay="2250"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2250"].aos-animate,body[data-aos-delay="2250"] [data-aos].aos-animate{transition-delay:2.25s}[data-aos][data-aos][data-aos-duration="2300"],body[data-aos-duration="2300"] [data-aos]{transition-duration:2.3s}[data-aos][data-aos][data-aos-delay="2300"],body[data-aos-delay="2300"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2300"].aos-animate,body[data-aos-delay="2300"] [data-aos].aos-animate{transition-delay:2.3s}[data-aos][data-aos][data-aos-duration="2350"],body[data-aos-duration="2350"] [data-aos]{transition-duration:2.35s}[data-aos][data-aos][data-aos-delay="2350"],body[data-aos-delay="2350"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2350"].aos-animate,body[data-aos-delay="2350"] [data-aos].aos-animate{transition-delay:2.35s}[data-aos][data-aos][data-aos-duration="2400"],body[data-aos-duration="2400"] [data-aos]{transition-duration:2.4s}[data-aos][data-aos][data-aos-delay="2400"],body[data-aos-delay="2400"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2400"].aos-animate,body[data-aos-delay="2400"] [data-aos].aos-animate{transition-delay:2.4s}[data-aos][data-aos][data-aos-duration="2450"],body[data-aos-duration="2450"] [data-aos]{transition-duration:2.45s}[data-aos][data-aos][data-aos-delay="2450"],body[data-aos-delay="2450"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2450"].aos-animate,body[data-aos-delay="2450"] [data-aos].aos-animate{transition-delay:2.45s}[data-aos][data-aos][data-aos-duration="2500"],body[data-aos-duration="2500"] [data-aos]{transition-duration:2.5s}[data-aos][data-aos][data-aos-delay="2500"],body[data-aos-delay="2500"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2500"].aos-animate,body[data-aos-delay="2500"] [data-aos].aos-animate{transition-delay:2.5s}[data-aos][data-aos][data-aos-duration="2550"],body[data-aos-duration="2550"] [data-aos]{transition-duration:2.55s}[data-aos][data-aos][data-aos-delay="2550"],body[data-aos-delay="2550"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2550"].aos-animate,body[data-aos-delay="2550"] [data-aos].aos-animate{transition-delay:2.55s}[data-aos][data-aos][data-aos-duration="2600"],body[data-aos-duration="2600"] [data-aos]{transition-duration:2.6s}[data-aos][data-aos][data-aos-delay="2600"],body[data-aos-delay="2600"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2600"].aos-animate,body[data-aos-delay="2600"] [data-aos].aos-animate{transition-delay:2.6s}[data-aos][data-aos][data-aos-duration="2650"],body[data-aos-duration="2650"] [data-aos]{transition-duration:2.65s}[data-aos][data-aos][data-aos-delay="2650"],body[data-aos-delay="2650"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2650"].aos-animate,body[data-aos-delay="2650"] [data-aos].aos-animate{transition-delay:2.65s}[data-aos][data-aos][data-aos-duration="2700"],body[data-aos-duration="2700"] [data-aos]{transition-duration:2.7s}[data-aos][data-aos][data-aos-delay="2700"],body[data-aos-delay="2700"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2700"].aos-animate,body[data-aos-delay="2700"] [data-aos].aos-animate{transition-delay:2.7s}[data-aos][data-aos][data-aos-duration="2750"],body[data-aos-duration="2750"] [data-aos]{transition-duration:2.75s}[data-aos][data-aos][data-aos-delay="2750"],body[data-aos-delay="2750"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2750"].aos-animate,body[data-aos-delay="2750"] [data-aos].aos-animate{transition-delay:2.75s}[data-aos][data-aos][data-aos-duration="2800"],body[data-aos-duration="2800"] [data-aos]{transition-duration:2.8s}[data-aos][data-aos][data-aos-delay="2800"],body[data-aos-delay="2800"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2800"].aos-animate,body[data-aos-delay="2800"] [data-aos].aos-animate{transition-delay:2.8s}[data-aos][data-aos][data-aos-duration="2850"],body[data-aos-duration="2850"] [data-aos]{transition-duration:2.85s}[data-aos][data-aos][data-aos-delay="2850"],body[data-aos-delay="2850"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2850"].aos-animate,body[data-aos-delay="2850"] [data-aos].aos-animate{transition-delay:2.85s}[data-aos][data-aos][data-aos-duration="2900"],body[data-aos-duration="2900"] [data-aos]{transition-duration:2.9s}[data-aos][data-aos][data-aos-delay="2900"],body[data-aos-delay="2900"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2900"].aos-animate,body[data-aos-delay="2900"] [data-aos].aos-animate{transition-delay:2.9s}[data-aos][data-aos][data-aos-duration="2950"],body[data-aos-duration="2950"] [data-aos]{transition-duration:2.95s}[data-aos][data-aos][data-aos-delay="2950"],body[data-aos-delay="2950"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="2950"].aos-animate,body[data-aos-delay="2950"] [data-aos].aos-animate{transition-delay:2.95s}[data-aos][data-aos][data-aos-duration="3000"],body[data-aos-duration="3000"] [data-aos]{transition-duration:3s}[data-aos][data-aos][data-aos-delay="3000"],body[data-aos-delay="3000"] [data-aos]{transition-delay:0}[data-aos][data-aos][data-aos-delay="3000"].aos-animate,body[data-aos-delay="3000"] [data-aos].aos-animate{transition-delay:3s}[data-aos][data-aos][data-aos-easing=linear],body[data-aos-easing=linear] [data-aos]{transition-timing-function:cubic-bezier(.25,.25,.75,.75)}[data-aos][data-aos][data-aos-easing=ease],body[data-aos-easing=ease] [data-aos]{transition-timing-function:ease}[data-aos][data-aos][data-aos-easing=ease-in],body[data-aos-easing=ease-in] [data-aos]{transition-timing-function:ease-in}[data-aos][data-aos][data-aos-easing=ease-out],body[data-aos-easing=ease-out] [data-aos]{transition-timing-function:ease-out}[data-aos][data-aos][data-aos-easing=ease-in-out],body[data-aos-easing=ease-in-out] [data-aos]{transition-timing-function:ease-in-out}[data-aos][data-aos][data-aos-easing=ease-in-back],body[data-aos-easing=ease-in-back] [data-aos]{transition-timing-function:cubic-bezier(.6,-.28,.735,.045)}[data-aos][data-aos][data-aos-easing=ease-out-back],body[data-aos-easing=ease-out-back] [data-aos]{transition-timing-function:cubic-bezier(.175,.885,.32,1.275)}[data-aos][data-aos][data-aos-easing=ease-in-out-back],body[data-aos-easing=ease-in-out-back] [data-aos]{transition-timing-function:cubic-bezier(.68,-.55,.265,1.55)}[data-aos][data-aos][data-aos-easing=ease-in-sine],body[data-aos-easing=ease-in-sine] [data-aos]{transition-timing-function:cubic-bezier(.47,0,.745,.715)}[data-aos][data-aos][data-aos-easing=ease-out-sine],body[data-aos-easing=ease-out-sine] [data-aos]{transition-timing-function:cubic-bezier(.39,.575,.565,1)}[data-aos][data-aos][data-aos-easing=ease-in-out-sine],body[data-aos-easing=ease-in-out-sine] [data-aos]{transition-timing-function:cubic-bezier(.445,.05,.55,.95)}[data-aos][data-aos][data-aos-easing=ease-in-quad],body[data-aos-easing=ease-in-quad] [data-aos]{transition-timing-function:cubic-bezier(.55,.085,.68,.53)}[data-aos][data-aos][data-aos-easing=ease-out-quad],body[data-aos-easing=ease-out-quad] [data-aos]{transition-timing-function:cubic-bezier(.25,.46,.45,.94)}[data-aos][data-aos][data-aos-easing=ease-in-out-quad],body[data-aos-easing=ease-in-out-quad] [data-aos]{transition-timing-function:cubic-bezier(.455,.03,.515,.955)}[data-aos][data-aos][data-aos-easing=ease-in-cubic],body[data-aos-easing=ease-in-cubic] [data-aos]{transition-timing-function:cubic-bezier(.55,.085,.68,.53)}[data-aos][data-aos][data-aos-easing=ease-out-cubic],body[data-aos-easing=ease-out-cubic] [data-aos]{transition-timing-function:cubic-bezier(.25,.46,.45,.94)}[data-aos][data-aos][data-aos-easing=ease-in-out-cubic],body[data-aos-easing=ease-in-out-cubic] [data-aos]{transition-timing-function:cubic-bezier(.455,.03,.515,.955)}[data-aos][data-aos][data-aos-easing=ease-in-quart],body[data-aos-easing=ease-in-quart] [data-aos]{transition-timing-function:cubic-bezier(.55,.085,.68,.53)}[data-aos][data-aos][data-aos-easing=ease-out-quart],body[data-aos-easing=ease-out-quart] [data-aos]{transition-timing-function:cubic-bezier(.25,.46,.45,.94)}[data-aos][data-aos][data-aos-easing=ease-in-out-quart],body[data-aos-easing=ease-in-out-quart] [data-aos]{transition-timing-function:cubic-bezier(.455,.03,.515,.955)}[data-aos^=fade][data-aos^=fade]{opacity:0;transition-property:opacity,transform}[data-aos^=fade][data-aos^=fade].aos-animate{opacity:1;transform:translateZ(0)}[data-aos=fade-up]{transform:translate3d(0,100px,0)}[data-aos=fade-down]{transform:translate3d(0,-100px,0)}[data-aos=fade-right]{transform:translate3d(-100px,0,0)}[data-aos=fade-left]{transform:translate3d(100px,0,0)}[data-aos=fade-up-right]{transform:translate3d(-100px,100px,0)}[data-aos=fade-up-left]{transform:translate3d(100px,100px,0)}[data-aos=fade-down-right]{transform:translate3d(-100px,-100px,0)}[data-aos=fade-down-left]{transform:translate3d(100px,-100px,0)}[data-aos^=zoom][data-aos^=zoom]{opacity:0;transition-property:opacity,transform}[data-aos^=zoom][data-aos^=zoom].aos-animate{opacity:1;transform:translateZ(0) scale(1)}[data-aos=zoom-in]{transform:scale(.6)}[data-aos=zoom-in-up]{transform:translate3d(0,100px,0) scale(.6)}[data-aos=zoom-in-down]{transform:translate3d(0,-100px,0) scale(.6)}[data-aos=zoom-in-right]{transform:translate3d(-100px,0,0) scale(.6)}[data-aos=zoom-in-left]{transform:translate3d(100px,0,0) scale(.6)}[data-aos=zoom-out]{transform:scale(1.2)}[data-aos=zoom-out-up]{transform:translate3d(0,100px,0) scale(1.2)}[data-aos=zoom-out-down]{transform:translate3d(0,-100px,0) scale(1.2)}[data-aos=zoom-out-right]{transform:translate3d(-100px,0,0) scale(1.2)}[data-aos=zoom-out-left]{transform:translate3d(100px,0,0) scale(1.2)}[data-aos^=slide][data-aos^=slide]{transition-property:transform}[data-aos^=slide][data-aos^=slide].aos-animate{transform:translateZ(0)}[data-aos=slide-up]{transform:translate3d(0,100%,0)}[data-aos=slide-down]{transform:translate3d(0,-100%,0)}[data-aos=slide-right]{transform:translate3d(-100%,0,0)}[data-aos=slide-left]{transform:translate3d(100%,0,0)}[data-aos^=flip][data-aos^=flip]{backface-visibility:hidden;transition-property:transform}[data-aos=flip-left]{transform:perspective(2500px) rotateY(-100deg)}[data-aos=flip-left].aos-animate{transform:perspective(2500px) rotateY(0)}[data-aos=flip-right]{transform:perspective(2500px) rotateY(100deg)}[data-aos=flip-right].aos-animate{transform:perspective(2500px) rotateY(0)}[data-aos=flip-up]{transform:perspective(2500px) rotateX(-100deg)}[data-aos=flip-up].aos-animate{transform:perspective(2500px) rotateX(0)}[data-aos=flip-down]{transform:perspective(2500px) rotateX(100deg)}[data-aos=flip-down].aos-animate{transform:perspective(2500px) rotateX(0)}
+  </style>
+  <!-- Polish + layout fixes (placed after main CSS on purpose) -->
+  <style>
+    /* Fixed nav sits BELOW the fixed demo banner, never under it */
+    .site-nav { top: var(--pill-h); }
+    .mobile-nav.open { max-height: calc(100vh - var(--pill-h) - 4.8rem); overflow-y: auto; }
+    .skip-link:focus { top: calc(var(--pill-h) + 0.7rem); }
+
+    /* Gallery: true proportions at every width; readable captions on touch screens */
+    .art-card img { height: auto; }
+    @media (hover: none) {
+      .art-card-veil { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0) 42%); }
+    }
+    .art-card.img-missing, .about-photo-frame.img-missing { background: linear-gradient(135deg, var(--surface), var(--surface-2)); aspect-ratio: 4 / 5; }
+    .img-missing picture { display: none; }
+    .about-photo-frame img { height: auto; object-position: center; }
+
+    /* Lightbox sits above the banner; carries its own disclaimer line */
+    .lightbox { z-index: 9600; }
+    .lb-note { margin-top: 0.5rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,236,230,0.72); }
+
+    /* Footer disclaimer (second touchpoint) */
+    .footer-disclaimer {
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem; line-height: 1.6;
+      color: var(--text-muted); text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      [data-aos] { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <!-- Stability, accessibility and sales-feature styles (after main CSS on purpose) -->
+  <style>
+    /* ---- No sideways drag on phones: contain every source of overflow ---- */
+    html { overflow-x: clip; max-width: 100%; }
+    body { overflow-x: clip; max-width: 100%; }
+    main, footer, .section-pad { overflow-x: clip; }
+    @media (max-width: 991.98px) {
+      /* slide-in animations start 100px off-screen sideways; on phones rise from below instead */
+      [data-aos="fade-left"], [data-aos="fade-right"] { transform: translate3d(0, 24px, 0); }
+    }
+    img, picture, svg { max-width: 100%; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* ---- Primary controls must not depend on the icon CDN ---- */
+    .theme-toggle-btn svg { width: 1.05rem; height: 1.05rem; fill: currentColor; display: block; }
+    [data-theme="dark"] .ico-moon { display: none; }
+    [data-theme="light"] .ico-sun { display: none; }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.55); opacity: 0; } }
+    .lightbox { background: rgba(5,10,28,0.985); }
+    .wa-float svg { width: 1.7rem; height: 1.7rem; fill: #fff; display: block; }
+    .wa-float { right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1.2rem, env(safe-area-inset-bottom)); }
+
+    /* ---- Keyboard focus that is actually visible on form fields ---- */
+    .contact-field:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .field-label { display: block; font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text); margin-bottom: 0.35rem; }
+    .field-privacy { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.6rem; line-height: 1.55; }
+
+    /* ---- Headings: steps are h3 now (no h2 -> h4 jump) ---- */
+    .step-body h3 { font-size: 1.15rem; font-weight: 400; color: var(--text); margin-bottom: 0.4rem; }
+
+    /* ---- Honest placeholders: say what goes here ---- */
+    .demo-note { font-size: 0.7rem; font-style: italic; color: var(--text-muted); line-height: 1.5; margin: 0.9rem 0 0; }
+    .stat-num { opacity: 0.5; }
+    .stat-ph { font-size: 0.64rem; font-style: italic; color: var(--text-muted); margin: 0.25rem 0 0; line-height: 1.4; }
+
+    @media (max-width: 575px) {
+      .about-stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+      .about-stats-row .stat-lbl { font-size: 0.66rem; letter-spacing: 0.08em; }
+      .about-stats-row .stat-ph { font-size: 0.66rem; }
+    }
+
+    /* ---- Ghost button outside the hero must follow the theme (it was white text on a cream page in light mode) ---- */
+    main .btn-ghost { color: var(--text); border-color: var(--field-border); }
+    main .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+    /* ---- Motion control (WCAG 2.2.2): visitors can pause the three auto-running animations ---- */
+    [data-motion-paused] .wa-float::before { animation: none; opacity: 0; }
+    .motion-toggle .ico-play { display: none; }
+    .motion-toggle[aria-pressed="true"] .ico-pause { display: none; }
+    .motion-toggle[aria-pressed="true"] .ico-play { display: block; }
+    @media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+
+    /* ---- Prices on cards + viewer actions ---- */
+    .art-price { font-size: 0.82rem; font-weight: 500; color: var(--gold); margin: 0.25rem 0 0; letter-spacing: 0.04em; }
+    .art-price span { font-size: 0.6rem; font-weight: 400; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; text-transform: uppercase; margin-left: 0.35rem; }
+    .lb-wrap { max-height: calc(100vh - 2rem); max-height: calc(100svh - 2rem); overflow-y: auto; padding: 2.8rem 0 1rem; scrollbar-width: thin; }
+    .lb-img { max-height: 56vh; max-height: 56svh; }
+    .lb-price { font-family: 'Cormorant Garant', serif; font-size: 1.35rem; color: var(--gold); margin: 0.35rem 0 0; min-height: 0; }
+    .lb-price:empty { display: none; }
+    .lb-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.9rem; }
+    .lb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.75rem 1.3rem; border-radius: var(--radius); text-decoration: none; border: 1px solid transparent; }
+    .lb-btn-solid { background: #F0A81C; color: #0E1B3D; }
+    .lb-btn-solid:hover { background: #F7C65C; color: #0E1B3D; }
+    .lb-btn-preview { background: transparent; color: rgba(240,236,230,0.6); border: 1px dashed rgba(240,236,230,0.35); cursor: not-allowed; }
+    @media (max-width: 575px) { .lb-actions { flex-direction: column; align-items: stretch; width: 100%; } .lb-wrap { max-width: 92vw; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip to main content: first focusable element in the document (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Demo disclaimer — persistent, not repeated per-section -->
+  <aside class="demo-pill" aria-label="Demo notice">
+    Concept demo by Jamal Samuel. “Elara Voss”, the AI-generated artwork, prices, availability and figures are illustrative — not a real artist or real inventory. <a href="https://www.jamalsamuel.online" target="_blank" rel="noopener noreferrer">jamalsamuel.online<span class="visually-hidden"> (opens in a new tab)</span></a>
+  </aside>
+
+  <!-- ======================================================
+       NAVBAR
+  ====================================================== -->
+  <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+
+      <a href="#" class="nav-brand" aria-label="Elara Voss — home">Elara Voss</a>
+
+      <!-- Desktop nav -->
+      <ul class="nav-links d-none d-lg-flex mb-0 ps-0">
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#commission">Commission</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn motion-toggle" id="motionToggle" type="button" aria-label="Pause motion" aria-pressed="false">
+          <svg class="ico-pause" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z"/></svg>
+          <svg class="ico-play" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
+        </button>
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Dark mode" aria-pressed="true">
+          <svg class="ico-sun" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+          <svg class="ico-moon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+        </button>
+        <button class="menu-toggle d-lg-none" id="menuToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+      <a href="#about" onclick="closeMobileNav()">About</a>
+      <a href="#commission" onclick="closeMobileNav()">Commission</a>
+      <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+      <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ======================================================
+       HERO
+  ====================================================== -->
+  <header class="hero" id="home">
+    <h1 class="visually-hidden">Elara Voss, abstract artist: where emotion becomes colour</h1>
+    <!-- Image accordion. Each strip is ONE button (hover / keyboard focus / tap expands it; activating the open strip opens the full-size viewer).
+         The big letters spell COLOUR and are decorative (aria-hidden); the h1 above carries the headline for screen readers and search. -->
+    <ul class="acc" id="acc" aria-label="Featured works">
+      <li class="acc-item" data-work="2">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-bloom-no-3.webp" type="image/webp"><img src="images/elara-voss/acc-bloom-no-3.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Bloom No.3</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Bloom No.3</p><p class="acc-meta" id="accm0"><span>Acrylic on Canvas</span><span>70 × 70 cm</span><span>Available · $650 sample price</span></p></div>
+        <span class="acc-letter" aria-hidden="true">C</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Bloom No.3 — vibrant colour explosions. Acrylic on Canvas, 70 × 70 cm. Available · $650 sample price. Expand" data-title="Bloom No.3 — vibrant colour explosions. Acrylic on Canvas, 70 × 70 cm. Available · $650 sample price."></button>
+      </li>
+      <li class="acc-item" data-work="3">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-undertow.webp" type="image/webp"><img src="images/elara-voss/acc-undertow.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Undertow</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Undertow</p><p class="acc-meta" id="accm1"><span>Acrylic on Canvas</span><span>100 × 150 cm</span><span>Open to commission</span></p></div>
+        <span class="acc-letter" aria-hidden="true">O</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Undertow — dark abstract, flowing forms. Acrylic on Canvas, 100 × 150 cm. Open to commission. Expand" data-title="Undertow — dark abstract, flowing forms. Acrylic on Canvas, 100 × 150 cm. Open to commission."></button>
+      </li>
+      <li class="acc-item" data-work="4">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-flux.webp" type="image/webp"><img src="images/elara-voss/acc-flux.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async" fetchpriority="high"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Flux</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Flux</p><p class="acc-meta" id="accm2"><span>Mixed Media</span><span>60 × 60 cm</span><span>Available · $480 sample price</span></p></div>
+        <span class="acc-letter" aria-hidden="true">L</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Flux — geometric tension and contrasting colours. Mixed Media, 60 × 60 cm. Available · $480 sample price. Expand" data-title="Flux — geometric tension and contrasting colours. Mixed Media, 60 × 60 cm. Available · $480 sample price."></button>
+      </li>
+      <li class="acc-item" data-work="6">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-drift.webp" type="image/webp"><img src="images/elara-voss/acc-drift.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Drift</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Drift</p><p class="acc-meta" id="accm3"><span>Watercolour & Acrylic</span><span>40 × 60 cm</span><span>Available · $320 sample price</span></p></div>
+        <span class="acc-letter" aria-hidden="true">O</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Drift — soft movement and muted organic tones. Watercolour & Acrylic, 40 × 60 cm. Available · $320 sample price. Expand" data-title="Drift — soft movement and muted organic tones. Watercolour & Acrylic, 40 × 60 cm. Available · $320 sample price."></button>
+      </li>
+      <li class="acc-item" data-work="7">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-vessel.webp" type="image/webp"><img src="images/elara-voss/acc-vessel.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Vessel</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Vessel</p><p class="acc-meta" id="accm4"><span>Acrylic & Resin</span><span>80 × 80 cm</span><span>Open to commission</span></p></div>
+        <span class="acc-letter" aria-hidden="true">U</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Vessel — organic forms and layered resin depth. Acrylic & Resin, 80 × 80 cm. Open to commission. Expand" data-title="Vessel — organic forms and layered resin depth. Acrylic & Resin, 80 × 80 cm. Open to commission."></button>
+      </li>
+      <li class="acc-item" data-work="1">
+        <div class="acc-media" aria-hidden="true"><picture><source srcset="images/elara-voss/acc-ignition.webp" type="image/webp"><img src="images/elara-voss/acc-ignition.jpg" alt="" role="presentation" width="1000" height="1000" decoding="async"></picture></div>
+        <span class="acc-tint" aria-hidden="true"></span><span class="acc-lift" aria-hidden="true"></span>
+        <span class="acc-vlabel" aria-hidden="true">Ignition</span>
+        <div class="acc-info" aria-hidden="true"><p class="acc-title">Ignition</p><p class="acc-meta" id="accm5"><span>Mixed Media</span><span>80 × 120 cm</span><span>Sold</span></p></div>
+        <span class="acc-letter" aria-hidden="true">R</span>
+        <button class="acc-hit" type="button" aria-expanded="false" aria-label="Ignition — fiery abstract reds and oranges. Mixed Media, 80 × 120 cm. Sold. Expand" data-title="Ignition — fiery abstract reds and oranges. Mixed Media, 80 × 120 cm. Sold."></button>
+      </li>
+    </ul>
+    <p class="acc-hint"><span class="h-hover">Hover a painting to stretch it open &nbsp;·&nbsp; click to view it full size</span><span class="h-touch">Tap a painting to open it &nbsp;·&nbsp; tap again to view it full size</span></p>
+  </header>
+
+  <!-- ======================================================
+       MAIN CONTENT
+  ====================================================== -->
+  <main id="main-content" role="main">
+
+    <!-- ======================== GALLERY ======================== -->
+    <section id="gallery" class="section-pad">
+      <div class="container">
+
+        <div class="row align-items-end mb-2">
+          <div class="col-md-7" data-aos="fade-up">
+            <p class="tag-label">Portfolio</p>
+            <h2 class="section-heading">Selected <em>Works</em></h2>
+            <div class="rule"></div>
+            <p class="demo-note mb-3">(Sample works, sizes, prices and availability &mdash; your real pieces, prices and status go here.)</p>
+          </div>
+          <div class="col-md-5 text-md-end d-none d-md-block" data-aos="fade-up" data-aos-delay="100">
+            <p style="font-size:0.8rem; color:var(--text-muted);">Click any piece to view full size</p>
+          </div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="filter-bar" data-aos="fade-up" data-aos-delay="120" role="group" aria-label="Filter gallery by availability">
+          <button class="filter-pill active" data-filter="all" aria-pressed="true">All Works</button>
+          <button class="filter-pill" data-filter="available" aria-pressed="false">Available</button>
+          <button class="filter-pill" data-filter="sold" aria-pressed="false">Sold</button>
+          <button class="filter-pill" data-filter="commission" aria-pressed="false">On Commission</button>
+        </div>
+        <p class="visually-hidden" id="filterStatus" role="status" aria-live="polite"></p>
+
+        <!-- Masonry Grid -->
+        <div class="masonry" id="masonry" data-aos="fade-up" data-aos-delay="160">
+
+          <!-- Work 1 -->
+          <div class="art-card" data-status="available" data-idx="0"
+               tabindex="0" role="button"
+               aria-label="View artwork: Tide — Abstract painting in blues and teals. Available."
+               onclick="openLb(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(0)}">
+            <picture>
+                 <source srcset="images/elara-voss/tide.webp" type="image/webp">
+                 <img src="images/elara-voss/tide.jpg"
+                      alt="Tide — Abstract painting in deep blues and teal tones"
+                      width="600" height="400" loading="lazy" decoding="async" style="aspect-ratio: 600 / 400;">
+               </picture>
+            <span class="art-status st-available">Available</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Tide</p>
+              <p class="art-detail">Acrylic on Canvas &nbsp;·&nbsp; 120 × 80 cm</p>
+              <p class="art-price">$1,200<span>sample price</span></p>
+            </div>
+          </div>
+
+          <!-- Work 2 -->
+          <div class="art-card" data-status="sold" data-idx="1"
+               tabindex="0" role="button"
+               aria-label="View artwork: Ignition — Expressionist painting in reds and orange. Sold."
+               onclick="openLb(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(1)}">
+            <picture>
+                 <source srcset="images/elara-voss/ignition.webp" type="image/webp">
+                 <img src="images/elara-voss/ignition.jpg"
+                      alt="Ignition — Fiery abstract painting with red and orange explosions of colour"
+                      width="600" height="900" loading="lazy" decoding="async" style="aspect-ratio: 600 / 900;">
+               </picture>
+            <span class="art-status st-sold">Sold</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Ignition</p>
+              <p class="art-detail">Mixed Media &nbsp;·&nbsp; 80 × 120 cm</p>
+            </div>
+          </div>
+
+          <!-- Work 3 -->
+          <div class="art-card" data-status="available" data-idx="2"
+               tabindex="0" role="button"
+               aria-label="View artwork: Bloom No.3 — Colourful abstract. Available."
+               onclick="openLb(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(2)}">
+            <picture>
+                 <source srcset="images/elara-voss/bloom-no-3.webp" type="image/webp">
+                 <img src="images/elara-voss/bloom-no-3.jpg"
+                      alt="Bloom No.3 — Abstract painting with vibrant colour explosions and layered texture"
+                      width="600" height="600" loading="lazy" decoding="async" style="aspect-ratio: 600 / 600;">
+               </picture>
+            <span class="art-status st-available">Available</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Bloom No.3</p>
+              <p class="art-detail">Acrylic on Canvas &nbsp;·&nbsp; 70 × 70 cm</p>
+              <p class="art-price">$650<span>sample price</span></p>
+            </div>
+          </div>
+
+          <!-- Work 4 -->
+          <div class="art-card" data-status="commission" data-idx="3"
+               tabindex="0" role="button"
+               aria-label="View artwork: Undertow — Dark abstract. On Commission."
+               onclick="openLb(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(3)}">
+            <picture>
+                 <source srcset="images/elara-voss/undertow.webp" type="image/webp">
+                 <img src="images/elara-voss/undertow.jpg"
+                      alt="Undertow — Dark abstract painting with flowing organic forms and deep tones"
+                      width="600" height="900" loading="lazy" decoding="async" style="aspect-ratio: 600 / 900;">
+               </picture>
+            <span class="art-status st-commission">On Commission</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Undertow</p>
+              <p class="art-detail">Acrylic on Canvas &nbsp;·&nbsp; 100 × 150 cm</p>
+            </div>
+          </div>
+
+          <!-- Work 5 -->
+          <div class="art-card" data-status="available" data-idx="4"
+               tabindex="0" role="button"
+               aria-label="View artwork: Flux — Abstract with geometric tension. Available."
+               onclick="openLb(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(4)}">
+            <picture>
+                 <source srcset="images/elara-voss/flux.webp" type="image/webp">
+                 <img src="images/elara-voss/flux.jpg"
+                      alt="Flux — Abstract painting with geometric shapes and contrasting colour fields"
+                      width="600" height="600" loading="lazy" decoding="async" style="aspect-ratio: 600 / 600;">
+               </picture>
+            <span class="art-status st-available">Available</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Flux</p>
+              <p class="art-detail">Mixed Media &nbsp;·&nbsp; 60 × 60 cm</p>
+              <p class="art-price">$480<span>sample price</span></p>
+            </div>
+          </div>
+
+          <!-- Work 6 -->
+          <div class="art-card" data-status="sold" data-idx="5"
+               tabindex="0" role="button"
+               aria-label="View artwork: Solstice — Dark oil painting. Sold."
+               onclick="openLb(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(5)}">
+            <picture>
+                 <source srcset="images/elara-voss/solstice.webp" type="image/webp">
+                 <img src="images/elara-voss/solstice.jpg"
+                      alt="Solstice — Dark abstract oil painting with dramatic light and shadow contrast"
+                      width="600" height="400" loading="lazy" decoding="async" style="aspect-ratio: 600 / 400;">
+               </picture>
+            <span class="art-status st-sold">Sold</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Solstice</p>
+              <p class="art-detail">Oil on Canvas &nbsp;·&nbsp; 150 × 100 cm</p>
+            </div>
+          </div>
+
+          <!-- Work 7 -->
+          <div class="art-card" data-status="available" data-idx="6"
+               tabindex="0" role="button"
+               aria-label="View artwork: Drift — Soft watercolour abstract. Available."
+               onclick="openLb(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(6)}">
+            <picture>
+                 <source srcset="images/elara-voss/drift.webp" type="image/webp">
+                 <img src="images/elara-voss/drift.jpg"
+                      alt="Drift — Soft abstract painting with gentle movement and muted organic tones"
+                      width="600" height="900" loading="lazy" decoding="async" style="aspect-ratio: 600 / 900;">
+               </picture>
+            <span class="art-status st-available">Available</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Drift</p>
+              <p class="art-detail">Watercolour & Acrylic &nbsp;·&nbsp; 40 × 60 cm</p>
+              <p class="art-price">$320<span>sample price</span></p>
+            </div>
+          </div>
+
+          <!-- Work 8 -->
+          <div class="art-card" data-status="commission" data-idx="7"
+               tabindex="0" role="button"
+               aria-label="View artwork: Vessel — Resin abstract. On Commission."
+               onclick="openLb(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(7)}">
+            <picture>
+                 <source srcset="images/elara-voss/vessel.webp" type="image/webp">
+                 <img src="images/elara-voss/vessel.jpg"
+                      alt="Vessel — Abstract painting with organic flowing forms and layered resin depth"
+                      width="600" height="600" loading="lazy" decoding="async" style="aspect-ratio: 600 / 600;">
+               </picture>
+            <span class="art-status st-commission">On Commission</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Vessel</p>
+              <p class="art-detail">Acrylic & Resin &nbsp;·&nbsp; 80 × 80 cm</p>
+            </div>
+          </div>
+
+          <!-- Work 9 -->
+          <div class="art-card" data-status="available" data-idx="8"
+               tabindex="0" role="button"
+               aria-label="View artwork: Equinox — Abstract landscape. Available."
+               onclick="openLb(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb(8)}">
+            <picture>
+                 <source srcset="images/elara-voss/equinox.webp" type="image/webp">
+                 <img src="images/elara-voss/equinox.jpg"
+                      alt="Equinox — Abstract landscape painting with warm horizon tones and gestural marks"
+                      width="600" height="400" loading="lazy" decoding="async" style="aspect-ratio: 600 / 400;">
+               </picture>
+            <span class="art-status st-available">Available</span>
+            <div class="art-card-veil" aria-hidden="true">
+              <p class="art-name">Equinox</p>
+              <p class="art-detail">Oil on Canvas &nbsp;·&nbsp; 105 × 70 cm</p>
+              <p class="art-price">$1,100<span>sample price</span></p>
+            </div>
+          </div>
+
+        </div><!-- /masonry -->
+      </div>
+    </section>
+
+    <!-- ======================== ABOUT ======================== -->
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="row align-items-center gx-lg-5 gy-5">
+
+          <div class="col-lg-5" data-aos="fade-right">
+            <div class="about-photo-frame">
+              <picture>
+                <source srcset="images/elara-voss/artist-portrait.webp" type="image/webp">
+                <img src="images/elara-voss/artist-portrait.jpg"
+                     alt="Empty artist studio: a framed abstract canvas on a dark wall above a worktop with jars of paintbrushes"
+                     width="700" height="875" loading="lazy" decoding="async" style="aspect-ratio: 700 / 875;">
+              </picture>
+            </div>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1" data-aos="fade-left" data-aos-delay="120">
+            <p class="tag-label">The Artist</p>
+            <h2 class="section-heading">I paint what<br><em>words cannot hold</em></h2>
+            <div class="rule"></div>
+            <p style="color:var(--text-muted); margin-bottom:1rem;">
+              I've always believed that the most honest things — grief, wonder, desire, relief — live beyond language. Abstract painting is where I put them.
+            </p>
+            <p style="color:var(--text-muted); margin-bottom:1rem;">
+              My work draws from lived experience: the tension between stillness and movement, the way colour behaves when you stop trying to control it. Each canvas begins as an impulse and becomes its own kind of truth.
+            </p>
+            <p style="color:var(--text-muted);">
+              I take a limited number of commissions each year — pieces made with the same intention and care as every original in this gallery.
+            </p>
+
+            <p class="demo-note">(Sample artist story &mdash; the artist&rsquo;s own words go here.)</p>
+            <div class="about-stats-row">
+              <div>
+                <p class="stat-num" aria-hidden="true">&mdash;</p>
+                <p class="stat-lbl">Original Works</p>
+                <p class="stat-ph">(Your real number goes here)</p>
+              </div>
+              <div>
+                <p class="stat-num" aria-hidden="true">&mdash;</p>
+                <p class="stat-lbl">Countries Shipped</p>
+                <p class="stat-ph">(Your real number goes here)</p>
+              </div>
+              <div>
+                <p class="stat-num" aria-hidden="true">&mdash;</p>
+                <p class="stat-lbl">Years Creating</p>
+                <p class="stat-ph">(Your real number goes here)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== COMMISSION ======================== -->
+    <section id="commission" class="section-pad">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+
+          <div class="col-lg-5" data-aos="fade-up">
+            <p class="tag-label">Commissions</p>
+            <h2 class="section-heading">A painting<br>made for <em>you</em></h2>
+            <div class="rule"></div>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:3rem;">
+              A commission is not just a custom order. It's a collaboration. You bring your idea, your space, the feeling you want to live with. I translate it into paint.
+            </p>
+
+            <div class="step-row">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div class="step-body">
+                <h3>Share your vision</h3>
+                <p>Tell me what you're imagining — colours, size, mood, what the piece is for. One message is all it takes to start.</p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div class="step-body">
+                <h3>Review & confirm</h3>
+                <p>I send a concept outline and full quote within 48 hours. A 50% deposit confirms the commission.</p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div class="step-body">
+                <h3>Watch it come to life</h3>
+                <p>Progress photos throughout. Typical timeline: 4–8 weeks. Delivery worldwide, fully tracked.</p>
+              </div>
+            </div>
+            <p class="demo-note">(Sample process and timings &mdash; the artist sets her own.)</p>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1 d-flex align-items-center" data-aos="fade-up" data-aos-delay="140">
+            <div class="commission-box w-100">
+              <p class="tag-label">Ready to start?</p>
+              <h3>Let's create something <em>worth keeping</em></h3>
+              <p style="color:var(--text-muted); font-size:0.88rem; margin:1rem 0 0.5rem;">
+                Commissions are open. Message me and we'll talk through your piece — no commitment until you're ready.
+              </p>
+              <p class="price-note mb-1">
+                Starting from <strong style="color:var(--accent);">$300</strong> <span style="font-size:0.7rem;">(sample price)</span> depending on size and complexity.
+              </p>
+              <div class="rule"></div>
+              <a href="https://wa.me/17587235872?text=Hi%20Elara%2C%20I%27d%20like%20to%20commission%20an%20original%20painting.%20Here%27s%20what%20I%20have%20in%20mind%3A%20"
+                 class="btn-gold d-inline-flex"
+                 rel="noopener noreferrer" target="_blank">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                Message Me on WhatsApp
+              </a>
+              <p style="font-size:0.7rem; color:var(--text-muted); margin-top:0.9rem;">
+                Typically replies within 24 hours &nbsp;·&nbsp; No commitment until you're ready
+              </p>
+              <p class="demo-note">(Sample terms, reply time and prices &mdash; shown in USD here; a real build uses the artist&rsquo;s own currency.)</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FAQ ======================== -->
+    <section id="faq" class="section-pad">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+
+          <div class="col-lg-5" data-aos="fade-up">
+            <p class="tag-label">Questions</p>
+            <h2 class="section-heading">Everything<br>you want to <em>know</em></h2>
+            <div class="rule"></div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.5rem;">
+              Can't find your answer? Message me directly — I reply to every enquiry personally.
+            </p>
+            <a href="https://wa.me/17587235872?text=Hi%20Elara%2C%20I%20have%20a%20question%20about%20your%20work."
+               class="btn-ghost d-inline-flex"
+               rel="noopener noreferrer" target="_blank">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              Ask a Question
+            </a>
+            <p class="demo-note">(Sample answers &mdash; the artist&rsquo;s own policies go here.)</p>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq1-btn" aria-expanded="false" aria-controls="fq1" onclick="toggleFaq('fq1',this)">
+                How long does a commission take from start to finish?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq1" role="region" aria-labelledby="fq1-btn">
+                Most commissions take 4 to 8 weeks from deposit to delivery, depending on size and complexity. I share progress photos throughout so you're never left guessing. Rush requests may be possible — message me to discuss availability.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq2-btn" aria-expanded="false" aria-controls="fq2" onclick="toggleFaq('fq2',this)">
+                What are the prices for commissioned works?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq2" role="region" aria-labelledby="fq2-btn">
+                Commissions start at $300 for smaller pieces (approx. 40 × 50 cm) and scale with size and complexity. Large-scale or multi-panel works are quoted individually. A 50% deposit confirms the commission; the balance is due before shipping.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq3-btn" aria-expanded="false" aria-controls="fq3" onclick="toggleFaq('fq3',this)">
+                Do you ship internationally?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq3" role="region" aria-labelledby="fq3-btn">
+                Yes — I ship worldwide. Large canvases are rolled and tube-packaged; smaller pieces are sent flat. All shipments are tracked. Shipping costs are quoted upfront. Import duties and taxes in your country are the buyer's responsibility.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq4-btn" aria-expanded="false" aria-controls="fq4" onclick="toggleFaq('fq4',this)">
+                Can I request specific colours or a mood?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq4" role="region" aria-labelledby="fq4-btn">
+                Absolutely — that's the point of a commission. Share your palette, mood, reference images, or describe the space the piece will live in. The more you give me, the more personal the result. That said, you're commissioning my interpretation, not a copy.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq5-btn" aria-expanded="false" aria-controls="fq5" onclick="toggleFaq('fq5',this)">
+                Are limited edition prints available?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq5" role="region" aria-labelledby="fq5-btn">
+                Yes. I offer signed and numbered giclée prints of selected works. Prints typically start from $65. Message me to check availability for a specific piece — stock is limited by design.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" id="fq6-btn" aria-expanded="false" aria-controls="fq6" onclick="toggleFaq('fq6',this)">
+                What if I'm not happy with the result?
+                <i class="fa fa-plus faq-icon" aria-hidden="true"></i>
+              </button>
+              <div class="faq-body" id="fq6" role="region" aria-labelledby="fq6-btn">
+                For commissions, I share progress photos so we can catch any misalignments early, and one round of feedback is included before the final piece is completed. Return and refund terms for finished originals and prints are set by the artist and follow local consumer law.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CONTACT ======================== -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+
+          <div class="col-lg-5" data-aos="fade-up">
+            <p class="tag-label">Get in Touch</p>
+            <h2 class="section-heading">Let's start a<br><em>conversation</em></h2>
+            <div class="rule"></div>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:2.5rem;">
+              Whether you're interested in a commission, an available piece, or just want to ask something — I reply to every message personally.
+            </p>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <p class="contact-label">WhatsApp — Fastest Reply</p>
+                <a href="https://wa.me/17587235872?text=Hi%20Elara%2C%20I%27d%20like%20to%20enquire%20about%20your%20work."
+                   class="contact-value"
+                   rel="noopener noreferrer" target="_blank">
+                  Message me directly<span class="visually-hidden"> on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-icon" aria-hidden="true"><i class="fab fa-instagram"></i></div>
+              <div>
+                <p class="contact-label">Instagram</p>
+                <span class="contact-value" style="color:var(--text-muted); cursor:default;" title="Preview only — not a live link, Elara Voss is a concept demo">
+                  @elara.voss <span style="font-size:0.68rem;">(preview only)</span>
+                </span>
+              </div>
+            </div>
+            <p class="demo-note">(Sample contact details &mdash; the artist&rsquo;s real email, phone and social links go here.)</p>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1" data-aos="fade-up" data-aos-delay="120">
+            <form aria-label="Contact form — message is sent via WhatsApp" onsubmit="sendViaWA(event)" novalidate>
+              <label for="cName" class="field-label">Your name <span aria-hidden="true">*</span></label>
+              <input class="contact-field" type="text" id="cName" name="name" placeholder="Your name" autocomplete="name" required aria-required="true" maxlength="100">
+
+              <label for="cEmail" class="field-label">Your email address <span aria-hidden="true">*</span></label>
+              <input class="contact-field" type="email" id="cEmail" name="email" placeholder="Your email address" autocomplete="email" required aria-required="true" maxlength="254">
+
+              <label for="cMsg" class="field-label">Your message <span aria-hidden="true">*</span></label>
+              <textarea class="contact-field" id="cMsg" name="message" placeholder="Tell me what you're looking for — a commission, an available piece, a general question..." required aria-required="true" maxlength="2000"></textarea>
+
+              <p id="formError" role="alert" style="display:none; font-size:0.85rem; color:var(--error); margin-bottom:0.9rem;"></p>
+
+              <button type="submit" class="btn-gold w-100 justify-content-center">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                Send via WhatsApp
+              </button>
+              <p style="font-size:0.7rem; color:var(--text-muted); text-align:center; margin-top:0.8rem;">
+                Opens WhatsApp with your message pre-filled
+              </p>
+              <p class="field-privacy">This site does not store what you type. Your details are passed to WhatsApp, which handles them under its own privacy policy.</p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-md-4">
+            <p class="footer-brand">Elara Voss</p>
+            <p class="footer-tagline">Abstract Artist &nbsp;·&nbsp; Original Works & Commissions</p>
+          </div>
+          <div class="col-md-4 text-md-center">
+            <nav class="footer-nav d-flex flex-wrap justify-content-md-center gap-3" aria-label="Footer navigation">
+              <a href="#gallery">Gallery</a>
+              <a href="#about">About</a>
+              <a href="#commission">Commission</a>
+              <a href="#faq">FAQ</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <div class="d-flex gap-2 justify-content-md-end mb-2">
+              <span class="social-btn" style="opacity:0.4; cursor:default;" aria-hidden="true" title="Preview only — not a live link">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </span>
+              <a class="social-btn"
+                 href="https://wa.me/17587235872"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="WhatsApp contact">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              </a>
+            </div>
+            <p class="credit-line">
+              <a href="https://www.jamalsamuel.online" target="_blank" rel="noopener noreferrer">Built by Jamal Samuel</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-disclaimer">Concept demo built by Jamal Samuel to show design and build capability. “Elara Voss”, all artwork and images (AI-generated), names, prices, availability and figures are illustrative — not a real artist, gallery or inventory.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       LIGHTBOX
+  ====================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size artwork viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close artwork viewer">
+      <i class="fa fa-times" aria-hidden="true"></i>
+    </button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous artwork">
+      <i class="fa fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="lb-wrap">
+      <img class="lb-img" id="lbImg" alt="" width="1000" height="750" decoding="async">
+      <div class="lb-caption">
+        <p class="lb-title" id="lbTitle"></p>
+        <p class="lb-meta" id="lbMeta"></p>
+        <p class="lb-price" id="lbPrice"></p>
+        <div class="lb-actions" id="lbActions"></div>
+        <p class="lb-note">Concept demo · illustrative artwork</p>
+      </div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next artwork">
+      <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ======================================================
+       WHATSAPP FLOAT
+  ====================================================== -->
+  <aside aria-label="Quick contact">
+  <a href="https://wa.me/17587235872?text=Hi%20Elara%2C%20I%27d%20like%20to%20enquire%20about%20your%20work."
+     class="wa-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat with Elara Voss on WhatsApp">
+    <!-- WhatsApp icon: Font Awesome Free 6.5.1, CC BY 4.0, fontawesome.com/license/free -->
+    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+  </a>
+  </aside>
+
+  <!-- Bootstrap JS intentionally NOT loaded: this page uses Bootstrap CSS only (no modal/collapse/dropdown/data-bs-*).
+       If a future section needs it, re-add with defer, and add https://cdn.jsdelivr.net to script-src:
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script> -->
+  <!-- AOS 2.3.4 — self-hosted, verified from npm registry -->
+  <script>!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.AOS=t():e.AOS=t()}(this,function(){return function(e){function t(o){if(n[o])return n[o].exports;var i=n[o]={exports:{},id:o,loaded:!1};return e[o].call(i.exports,i,i.exports,t),i.loaded=!0,i.exports}var n={};return t.m=e,t.c=n,t.p="dist/",t(0)}([function(e,t,n){"use strict";function o(e){return e&&e.__esModule?e:{default:e}}var i=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var o in n)Object.prototype.hasOwnProperty.call(n,o)&&(e[o]=n[o])}return e},r=n(1),a=(o(r),n(6)),u=o(a),c=n(7),s=o(c),f=n(8),d=o(f),l=n(9),p=o(l),m=n(10),b=o(m),v=n(11),y=o(v),g=n(14),h=o(g),w=[],k=!1,x={offset:120,delay:0,easing:"ease",duration:400,disable:!1,once:!1,startEvent:"DOMContentLoaded",throttleDelay:99,debounceDelay:50,disableMutationObserver:!1},j=function(){var e=arguments.length>0&&void 0!==arguments[0]&&arguments[0];if(e&&(k=!0),k)return w=(0,y.default)(w,x),(0,b.default)(w,x.once),w},O=function(){w=(0,h.default)(),j()},M=function(){w.forEach(function(e,t){e.node.removeAttribute("data-aos"),e.node.removeAttribute("data-aos-easing"),e.node.removeAttribute("data-aos-duration"),e.node.removeAttribute("data-aos-delay")})},S=function(e){return e===!0||"mobile"===e&&p.default.mobile()||"phone"===e&&p.default.phone()||"tablet"===e&&p.default.tablet()||"function"==typeof e&&e()===!0},_=function(e){x=i(x,e),w=(0,h.default)();var t=document.all&&!window.atob;return S(x.disable)||t?M():(x.disableMutationObserver||d.default.isSupported()||(console.info('\n      aos: MutationObserver is not supported on this browser,\n      code mutations observing has been disabled.\n      You may have to call "refreshHard()" by yourself.\n    '),x.disableMutationObserver=!0),document.querySelector("body").setAttribute("data-aos-easing",x.easing),document.querySelector("body").setAttribute("data-aos-duration",x.duration),document.querySelector("body").setAttribute("data-aos-delay",x.delay),"DOMContentLoaded"===x.startEvent&&["complete","interactive"].indexOf(document.readyState)>-1?j(!0):"load"===x.startEvent?window.addEventListener(x.startEvent,function(){j(!0)}):document.addEventListener(x.startEvent,function(){j(!0)}),window.addEventListener("resize",(0,s.default)(j,x.debounceDelay,!0)),window.addEventListener("orientationchange",(0,s.default)(j,x.debounceDelay,!0)),window.addEventListener("scroll",(0,u.default)(function(){(0,b.default)(w,x.once)},x.throttleDelay)),x.disableMutationObserver||d.default.ready("[data-aos]",O),w)};e.exports={init:_,refresh:j,refreshHard:O}},function(e,t){},,,,,function(e,t){(function(t){"use strict";function n(e,t,n){function o(t){var n=b,o=v;return b=v=void 0,k=t,g=e.apply(o,n)}function r(e){return k=e,h=setTimeout(f,t),M?o(e):g}function a(e){var n=e-w,o=e-k,i=t-n;return S?j(i,y-o):i}function c(e){var n=e-w,o=e-k;return void 0===w||n>=t||n<0||S&&o>=y}function f(){var e=O();return c(e)?d(e):void(h=setTimeout(f,a(e)))}function d(e){return h=void 0,_&&b?o(e):(b=v=void 0,g)}function l(){void 0!==h&&clearTimeout(h),k=0,b=w=v=h=void 0}function p(){return void 0===h?g:d(O())}function m(){var e=O(),n=c(e);if(b=arguments,v=this,w=e,n){if(void 0===h)return r(w);if(S)return h=setTimeout(f,t),o(w)}return void 0===h&&(h=setTimeout(f,t)),g}var b,v,y,g,h,w,k=0,M=!1,S=!1,_=!0;if("function"!=typeof e)throw new TypeError(s);return t=u(t)||0,i(n)&&(M=!!n.leading,S="maxWait"in n,y=S?x(u(n.maxWait)||0,t):y,_="trailing"in n?!!n.trailing:_),m.cancel=l,m.flush=p,m}function o(e,t,o){var r=!0,a=!0;if("function"!=typeof e)throw new TypeError(s);return i(o)&&(r="leading"in o?!!o.leading:r,a="trailing"in o?!!o.trailing:a),n(e,t,{leading:r,maxWait:t,trailing:a})}function i(e){var t="undefined"==typeof e?"undefined":c(e);return!!e&&("object"==t||"function"==t)}function r(e){return!!e&&"object"==("undefined"==typeof e?"undefined":c(e))}function a(e){return"symbol"==("undefined"==typeof e?"undefined":c(e))||r(e)&&k.call(e)==d}function u(e){if("number"==typeof e)return e;if(a(e))return f;if(i(e)){var t="function"==typeof e.valueOf?e.valueOf():e;e=i(t)?t+"":t}if("string"!=typeof e)return 0===e?e:+e;e=e.replace(l,"");var n=m.test(e);return n||b.test(e)?v(e.slice(2),n?2:8):p.test(e)?f:+e}var c="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},s="Expected a function",f=NaN,d="[object Symbol]",l=/^\s+|\s+$/g,p=/^[-+]0x[0-9a-f]+$/i,m=/^0b[01]+$/i,b=/^0o[0-7]+$/i,v=parseInt,y="object"==("undefined"==typeof t?"undefined":c(t))&&t&&t.Object===Object&&t,g="object"==("undefined"==typeof self?"undefined":c(self))&&self&&self.Object===Object&&self,h=y||g||Function("return this")(),w=Object.prototype,k=w.toString,x=Math.max,j=Math.min,O=function(){return h.Date.now()};e.exports=o}).call(t,function(){return this}())},function(e,t){(function(t){"use strict";function n(e,t,n){function i(t){var n=b,o=v;return b=v=void 0,O=t,g=e.apply(o,n)}function r(e){return O=e,h=setTimeout(f,t),M?i(e):g}function u(e){var n=e-w,o=e-O,i=t-n;return S?x(i,y-o):i}function s(e){var n=e-w,o=e-O;return void 0===w||n>=t||n<0||S&&o>=y}function f(){var e=j();return s(e)?d(e):void(h=setTimeout(f,u(e)))}function d(e){return h=void 0,_&&b?i(e):(b=v=void 0,g)}function l(){void 0!==h&&clearTimeout(h),O=0,b=w=v=h=void 0}function p(){return void 0===h?g:d(j())}function m(){var e=j(),n=s(e);if(b=arguments,v=this,w=e,n){if(void 0===h)return r(w);if(S)return h=setTimeout(f,t),i(w)}return void 0===h&&(h=setTimeout(f,t)),g}var b,v,y,g,h,w,O=0,M=!1,S=!1,_=!0;if("function"!=typeof e)throw new TypeError(c);return t=a(t)||0,o(n)&&(M=!!n.leading,S="maxWait"in n,y=S?k(a(n.maxWait)||0,t):y,_="trailing"in n?!!n.trailing:_),m.cancel=l,m.flush=p,m}function o(e){var t="undefined"==typeof e?"undefined":u(e);return!!e&&("object"==t||"function"==t)}function i(e){return!!e&&"object"==("undefined"==typeof e?"undefined":u(e))}function r(e){return"symbol"==("undefined"==typeof e?"undefined":u(e))||i(e)&&w.call(e)==f}function a(e){if("number"==typeof e)return e;if(r(e))return s;if(o(e)){var t="function"==typeof e.valueOf?e.valueOf():e;e=o(t)?t+"":t}if("string"!=typeof e)return 0===e?e:+e;e=e.replace(d,"");var n=p.test(e);return n||m.test(e)?b(e.slice(2),n?2:8):l.test(e)?s:+e}var u="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},c="Expected a function",s=NaN,f="[object Symbol]",d=/^\s+|\s+$/g,l=/^[-+]0x[0-9a-f]+$/i,p=/^0b[01]+$/i,m=/^0o[0-7]+$/i,b=parseInt,v="object"==("undefined"==typeof t?"undefined":u(t))&&t&&t.Object===Object&&t,y="object"==("undefined"==typeof self?"undefined":u(self))&&self&&self.Object===Object&&self,g=v||y||Function("return this")(),h=Object.prototype,w=h.toString,k=Math.max,x=Math.min,j=function(){return g.Date.now()};e.exports=n}).call(t,function(){return this}())},function(e,t){"use strict";function n(e){var t=void 0,o=void 0,i=void 0;for(t=0;t<e.length;t+=1){if(o=e[t],o.dataset&&o.dataset.aos)return!0;if(i=o.children&&n(o.children))return!0}return!1}function o(){return window.MutationObserver||window.WebKitMutationObserver||window.MozMutationObserver}function i(){return!!o()}function r(e,t){var n=window.document,i=o(),r=new i(a);u=t,r.observe(n.documentElement,{childList:!0,subtree:!0,removedNodes:!0})}function a(e){e&&e.forEach(function(e){var t=Array.prototype.slice.call(e.addedNodes),o=Array.prototype.slice.call(e.removedNodes),i=t.concat(o);if(n(i))return u()})}Object.defineProperty(t,"__esModule",{value:!0});var u=function(){};t.default={isSupported:i,ready:r}},function(e,t){"use strict";function n(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}function o(){return navigator.userAgent||navigator.vendor||window.opera||""}Object.defineProperty(t,"__esModule",{value:!0});var i=function(){function e(e,t){for(var n=0;n<t.length;n++){var o=t[n];o.enumerable=o.enumerable||!1,o.configurable=!0,"value"in o&&(o.writable=!0),Object.defineProperty(e,o.key,o)}}return function(t,n,o){return n&&e(t.prototype,n),o&&e(t,o),t}}(),r=/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i,a=/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i,u=/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino|android|ipad|playbook|silk/i,c=/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i,s=function(){function e(){n(this,e)}return i(e,[{key:"phone",value:function(){var e=o();return!(!r.test(e)&&!a.test(e.substr(0,4)))}},{key:"mobile",value:function(){var e=o();return!(!u.test(e)&&!c.test(e.substr(0,4)))}},{key:"tablet",value:function(){return this.mobile()&&!this.phone()}}]),e}();t.default=new s},function(e,t){"use strict";Object.defineProperty(t,"__esModule",{value:!0});var n=function(e,t,n){var o=e.node.getAttribute("data-aos-once");t>e.position?e.node.classList.add("aos-animate"):"undefined"!=typeof o&&("false"===o||!n&&"true"!==o)&&e.node.classList.remove("aos-animate")},o=function(e,t){var o=window.pageYOffset,i=window.innerHeight;e.forEach(function(e,r){n(e,i+o,t)})};t.default=o},function(e,t,n){"use strict";function o(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(t,"__esModule",{value:!0});var i=n(12),r=o(i),a=function(e,t){return e.forEach(function(e,n){e.node.classList.add("aos-init"),e.position=(0,r.default)(e.node,t.offset)}),e};t.default=a},function(e,t,n){"use strict";function o(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(t,"__esModule",{value:!0});var i=n(13),r=o(i),a=function(e,t){var n=0,o=0,i=window.innerHeight,a={offset:e.getAttribute("data-aos-offset"),anchor:e.getAttribute("data-aos-anchor"),anchorPlacement:e.getAttribute("data-aos-anchor-placement")};switch(a.offset&&!isNaN(a.offset)&&(o=parseInt(a.offset)),a.anchor&&document.querySelectorAll(a.anchor)&&(e=document.querySelectorAll(a.anchor)[0]),n=(0,r.default)(e).top,a.anchorPlacement){case"top-bottom":break;case"center-bottom":n+=e.offsetHeight/2;break;case"bottom-bottom":n+=e.offsetHeight;break;case"top-center":n+=i/2;break;case"bottom-center":n+=i/2+e.offsetHeight;break;case"center-center":n+=i/2+e.offsetHeight/2;break;case"top-top":n+=i;break;case"bottom-top":n+=e.offsetHeight+i;break;case"center-top":n+=e.offsetHeight/2+i}return a.anchorPlacement||a.offset||isNaN(t)||(o=t),n+o};t.default=a},function(e,t){"use strict";Object.defineProperty(t,"__esModule",{value:!0});var n=function(e){for(var t=0,n=0;e&&!isNaN(e.offsetLeft)&&!isNaN(e.offsetTop);)t+=e.offsetLeft-("BODY"!=e.tagName?e.scrollLeft:0),n+=e.offsetTop-("BODY"!=e.tagName?e.scrollTop:0),e=e.offsetParent;return{top:n,left:t}};t.default=n},function(e,t){"use strict";Object.defineProperty(t,"__esModule",{value:!0});var n=function(e){return e=e||document.querySelectorAll("[data-aos]"),Array.prototype.map.call(e,function(e){return{node:e}})};t.default=n}])});</script>
+
+  <script>
+    /* ================================================
+       INIT
+    ================================================ */
+    try {
+      AOS.init({ duration: 680, once: true, offset: 50,
+        disable: function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
+    } catch (err) {
+      document.querySelectorAll('[data-aos]').forEach(function (el) { el.removeAttribute('data-aos'); });
+    }
+
+    /* ================================================
+       DEMO BANNER: measure it so fixed nav + hero never collide with it
+    ================================================ */
+    (function () {
+      const pill = document.querySelector('.demo-pill');
+      function setPillH() { document.documentElement.style.setProperty('--pill-h', pill.offsetHeight + 'px'); }
+      setPillH();
+      window.addEventListener('resize', setPillH);
+      window.addEventListener('load', setPillH);
+      if (window.ResizeObserver) new ResizeObserver(setPillH).observe(pill);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setPillH);
+    })();
+
+    /* ================================================
+       IMAGE FALLBACKS (webp 404 -> jpg; jpg 404 -> soft placeholder)
+    ================================================ */
+    document.querySelectorAll('picture img').forEach(function (img) {
+      let retried = false;
+      img.addEventListener('error', function () {
+        const pic = img.closest('picture');
+        if (!retried && pic && pic.querySelector('source')) {
+          retried = true;
+          pic.querySelectorAll('source').forEach(function (src) { src.remove(); });
+          const keep = img.getAttribute('src');
+          img.removeAttribute('src');
+          img.setAttribute('src', keep);
+          return;
+        }
+        const holder = img.closest('.art-card, .about-photo-frame');
+        if (holder) holder.classList.add('img-missing');
+      });
+    });
+
+    /* ================================================
+       THEME (time-of-day default; a visitor's own choice is remembered)
+    ================================================ */
+    function setTheme(t, save) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggle').setAttribute('aria-pressed', String(t === 'dark'));
+      if (save) { try { localStorage.setItem('ev-theme', t); } catch (err) {} }
+    }
+    (function applyTheme() {
+      let t = null;
+      try { t = localStorage.getItem('ev-theme'); } catch (err) {}
+      if (t !== 'light' && t !== 'dark') { const h = new Date().getHours(); t = (h >= 6 && h < 18) ? 'light' : 'dark'; }
+      setTheme(t, false);
+    })();
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+
+    /* ================================================
+       MOTION PAUSE (WCAG 2.2.2). Not persisted on purpose.
+    ================================================ */
+    document.getElementById('motionToggle').addEventListener('click', function () {
+      const paused = document.documentElement.toggleAttribute('data-motion-paused');
+      this.setAttribute('aria-pressed', String(paused));
+    });
+
+    /* ================================================
+       NAVBAR SCROLL
+    ================================================ */
+    window.addEventListener('scroll', function () {
+      document.getElementById('siteNav').classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ================================================
+       ACTIVE NAV LINK ON SCROLL
+    ================================================ */
+    const spySections = document.querySelectorAll('section[id], header[id]');
+    const navAs = document.querySelectorAll('.nav-links a, .mobile-nav a');
+    function spy() {
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pill-h')) || 0) + 150;
+      let cur = '';
+      spySections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
+      navAs.forEach(function (a) {
+        const on = a.getAttribute('href') === '#' + cur;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    /* ================================================
+       MOBILE NAV
+    ================================================ */
+    const mNav = document.getElementById('mobileNav');
+    const mBtn = document.getElementById('menuToggle');
+    function closeMobileNav() {
+      mNav.classList.remove('open');
+      mBtn.setAttribute('aria-expanded', 'false');
+      mNav.setAttribute('aria-hidden', 'true');
+    }
+    mBtn.addEventListener('click', function () {
+      const open = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!open));
+      mNav.classList.toggle('open', !open);
+      mNav.setAttribute('aria-hidden', String(open));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mNav.classList.contains('open')) { closeMobileNav(); mBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (mNav.classList.contains('open') && !e.target.closest('#siteNav')) closeMobileNav();
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 992) closeMobileNav(); });
+
+    /* ================================================
+       GALLERY FILTER
+    ================================================ */
+    document.querySelectorAll('.filter-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-pill').forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+        const f = this.dataset.filter;
+        document.querySelectorAll('.art-card').forEach(function (c) {
+          c.classList.toggle('hidden', !(f === 'all' || c.dataset.status === f));
+        });
+        const n = document.querySelectorAll('.art-card:not(.hidden)').length;
+        document.getElementById('filterStatus').textContent = 'Showing ' + n + (n === 1 ? ' work' : ' works');
+      });
+    });
+
+    /* ================================================
+       LIGHTBOX (artwork viewer with sample price + enquiry actions)
+    ================================================ */
+    const WA_BASE = 'https://wa.me/17587235872?text=';
+    const STATUS = { available: 'Available', sold: 'Sold', commission: 'On Commission' };
+    const lbData = [
+      { src: 'images/elara-voss/tide.jpg',       alt: 'Tide — Abstract in deep blues and teals',          title: 'Tide',       meta: 'Acrylic on Canvas · 120 × 80 cm',        status: 'available',  price: '$1,200' },
+      { src: 'images/elara-voss/ignition.jpg',   alt: 'Ignition — Fiery abstract reds and oranges',        title: 'Ignition',   meta: 'Mixed Media · 80 × 120 cm',              status: 'sold' },
+      { src: 'images/elara-voss/bloom-no-3.jpg', alt: 'Bloom No.3 — Vibrant colour explosions',            title: 'Bloom No.3', meta: 'Acrylic on Canvas · 70 × 70 cm',         status: 'available',  price: '$650' },
+      { src: 'images/elara-voss/undertow.jpg',   alt: 'Undertow — Dark abstract, flowing forms',           title: 'Undertow',   meta: 'Acrylic on Canvas · 100 × 150 cm',       status: 'commission' },
+      { src: 'images/elara-voss/flux.jpg',       alt: 'Flux — Geometric tension and contrasting colours',  title: 'Flux',       meta: 'Mixed Media · 60 × 60 cm',               status: 'available',  price: '$480' },
+      { src: 'images/elara-voss/solstice.jpg',   alt: 'Solstice — Dramatic light and shadow contrast',     title: 'Solstice',   meta: 'Oil on Canvas · 150 × 100 cm',           status: 'sold' },
+      { src: 'images/elara-voss/drift.jpg',      alt: 'Drift — Soft movement and muted organic tones',     title: 'Drift',      meta: 'Watercolour & Acrylic · 40 × 60 cm',     status: 'available',  price: '$320' },
+      { src: 'images/elara-voss/vessel.jpg',     alt: 'Vessel — Organic forms and layered resin depth',    title: 'Vessel',     meta: 'Acrylic & Resin · 80 × 80 cm',           status: 'commission' },
+      { src: 'images/elara-voss/equinox.jpg',    alt: 'Equinox — Warm horizon tones and gestural marks',   title: 'Equinox',    meta: 'Oil on Canvas · 105 × 70 cm',            status: 'available',  price: '$1,100' }
+    ];
+
+    let lbIdx = 0;
+    let lbOpener = null;
+    const lb        = document.getElementById('lightbox');
+    const lbImg     = document.getElementById('lbImg');
+    const lbTit     = document.getElementById('lbTitle');
+    const lbMet     = document.getElementById('lbMeta');
+    const lbPrice   = document.getElementById('lbPrice');
+    const lbActions = document.getElementById('lbActions');
+    const inertSel  = ['.demo-pill', '.site-nav', 'header.hero', 'main', 'footer', '.wa-float', '.skip-link'];
+
+    function setBackgroundInert(on) {
+      inertSel.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+        });
+      });
+    }
+    function visibleIdx() {
+      return Array.from(document.querySelectorAll('.art-card:not(.hidden)')).map(function (c) { return Number(c.dataset.idx); });
+    }
+    function renderLb(i) {
+      lbIdx = i;
+      const d = lbData[i];
+      lbImg.src = d.src;
+      lbImg.alt = d.alt;
+      lbTit.textContent = d.title;
+      lbMet.textContent = d.meta + ' · ' + STATUS[d.status];
+      lbPrice.textContent = d.price ? d.price + ' · sample price' : '';
+      lbActions.textContent = '';
+      if (d.status === 'available') {
+        const pay = document.createElement('button');
+        pay.type = 'button';
+        pay.className = 'lb-btn lb-btn-preview';
+        pay.disabled = true;
+        pay.title = 'Checkout preview — not live in this demo';
+        pay.textContent = 'Buy with PayPal (preview)';
+        lbActions.appendChild(pay);
+      }
+      const ask = document.createElement('a');
+      ask.className = 'lb-btn lb-btn-solid';
+      ask.target = '_blank';
+      ask.rel = 'noopener noreferrer';
+      const verb = d.status === 'available' ? 'Ask about this piece' : d.status === 'sold' ? 'Ask about similar work' : 'Commission something similar';
+      const msg = d.status === 'available' ? 'Hi Elara, I\u2019m interested in \u201C' + d.title + '\u201D.'
+                : d.status === 'sold' ? 'Hi Elara, I saw \u201C' + d.title + '\u201D and would love something similar.'
+                : 'Hi Elara, I\u2019d like to commission something like \u201C' + d.title + '\u201D.';
+      ask.href = WA_BASE + encodeURIComponent(msg);
+      ask.textContent = verb;
+      lbActions.appendChild(ask);
+    }
+    function openLb(i) {
+      lbOpener = document.activeElement;
+      renderLb(i);
+      lb.classList.add('open');
+      setBackgroundInert(true);
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    }
+    function closeLb() {
+      lb.classList.remove('open');
+      setBackgroundInert(false);
+      document.body.style.overflow = '';
+      if (lbOpener && lbOpener.focus) lbOpener.focus();
+    }
+    function stepLb(dir) {
+      const vis = visibleIdx();
+      if (!vis.length) return;
+      let pos = vis.indexOf(lbIdx);
+      if (pos < 0) pos = 0;
+      renderLb(vis[(pos + dir + vis.length) % vis.length]);
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', function () { stepLb(-1); });
+    document.getElementById('lbNext').addEventListener('click', function () { stepLb(1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Tab') {
+        const f = Array.from(lb.querySelectorAll('button:not([disabled]), a[href]')).filter(function (el) { return el.getClientRects().length > 0; });
+        if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        return;
+      }
+      if (e.key === 'Escape')     closeLb();
+      if (e.key === 'ArrowLeft')  stepLb(-1);
+      if (e.key === 'ArrowRight') stepLb(1);
+    });
+
+    /* Touch swipe on lightbox (single finger only) */
+    let lbTouchX = null;
+    lb.addEventListener('touchstart', function (e) { lbTouchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (lbTouchX === null) return;
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+      lbTouchX = null;
+    });
+
+    /* ================================================
+       FAQ ACCORDION
+    ================================================ */
+    function toggleFaq(id, btn) {
+      const body = document.getElementById(id);
+      const isOpen = body.classList.contains('show');
+      document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('show'));
+      document.querySelectorAll('.faq-trigger').forEach(b => {
+        b.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        body.classList.add('show');
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* ================================================
+       CONTACT FORM → WHATSAPP
+    ================================================ */
+    function sendViaWA(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('cName');
+      const emailEl = document.getElementById('cEmail');
+      const msgEl = document.getElementById('cMsg');
+      const errEl = document.getElementById('formError');
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const msg   = msgEl.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      [nameEl, emailEl, msgEl].forEach(el => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+
+      const missing = [];
+      if (!name) { missing.push('your name'); nameEl.setAttribute('aria-invalid', 'true'); }
+      if (!email || !emailOk) { missing.push('a valid email address'); emailEl.setAttribute('aria-invalid', 'true'); }
+      if (!msg) { missing.push('a message'); msgEl.setAttribute('aria-invalid', 'true'); }
+
+      if (missing.length) {
+        errEl.textContent = 'Please add ' + (missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]) + ' before sending.';
+        errEl.style.display = 'block';
+        [nameEl, emailEl, msgEl].forEach(el => { if (el.getAttribute('aria-invalid') === 'true') el.setAttribute('aria-describedby', 'formError'); });
+        (missing.includes('your name') ? nameEl : missing.includes('a valid email address') ? emailEl : msgEl).focus();
+        return;
+      }
+
+      errEl.style.display = 'none';
+      const txt = `Hi Elara, my name is ${name} (${email}).\n\n${msg}`;
+      window.open('https://wa.me/17587235872?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+    }
+
+  </script>
+
+  <!-- ======================================================
+       HERO ACCORDION. Smoothing matches the reference video: each strip's WIDTH eases toward its target with time constant ~0.11 s.
+       Letters: height and font width (Archivo 'wdth' axis) grow with the strip; a safety scaleX keeps any font inside its strip.
+  ====================================================== -->
+  <script>
+    (function () {
+      var stage = document.getElementById('acc');
+      if (!stage) return;
+      var items = [].slice.call(stage.querySelectorAll('.acc-item')), N = items.length;
+      var hits = items.map(function (it) { return it.querySelector('.acc-hit'); });
+      var letters = items.map(function (it) { return it.querySelector('.acc-letter'); });
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var RATIO = 5.2, TAU = 0.11;                      /* open strip is 5.2x the weight of a closed one; ease time constant in seconds, measured from the video */
+      var REST = 1 / N, OPEN = RATIO / (RATIO + N - 1), CLOSED = 1 / (RATIO + N - 1);
+      var g = items.map(function () { return REST; }), tg = g.slice();   /* g = each strip's share of the width (they always sum to 1) */
+      var active = -1, running = false, last = null, hovering = false;
+      function instant() { return reduce || document.documentElement.hasAttribute('data-motion-paused'); }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function paint() {
+        var H = stage.clientHeight, W = stage.clientWidth, tot = g.reduce(function (a, b) { return a + b; }, 0);
+        stage.style.setProperty('--H', H + 'px');
+        for (var i = 0; i < N; i++) {
+          var share = g[i] / tot, p = clamp((share - REST) / (OPEN - REST), 0, 1), it = items[i];
+          it.style.flexGrow = g[i];
+          it.style.setProperty('--p', p.toFixed(4));
+          it.style.setProperty('--aw', (W * OPEN).toFixed(0) + 'px');
+          /* letter: cap height 10.5% of the stage when closed, ~31% when open; width axis 62 -> 125 */
+          var cap = 0.105 + 0.55 * Math.max(0, share - 0.14), wd = clamp(62 + (share - CLOSED) / (OPEN - CLOSED) * 63, 62, 125);
+          var L = letters[i]; L.style.fontSize = (cap * H / 0.70).toFixed(1) + 'px'; L.style.fontStretch = wd.toFixed(1) + '%';
+          L.style.setProperty('--sx', 1);
+          var nat = L.offsetWidth, room = it.clientWidth * 0.92;
+          if (nat > room) L.style.setProperty('--sx', (room / nat).toFixed(3));   /* never let a glyph overflow its strip */
+        }
+      }
+      function tick(t) {
+        var dt = last == null ? 0.016 : Math.min(0.1, (t - last) / 1000); last = t;
+        var k = instant() ? 1 : 1 - Math.exp(-dt / TAU), moving = false;
+        for (var i = 0; i < N; i++) {
+          var d = tg[i] - g[i];
+          if (Math.abs(d) < 0.0008) g[i] = tg[i]; else { g[i] += d * k; moving = true; }
+        }
+        paint();
+        if (moving) requestAnimationFrame(tick); else running = false;
+      }
+      function go() { if (!running) { running = true; last = null; requestAnimationFrame(tick); } }
+
+      function setActive(i) {
+        if (i === active) return;
+        active = i;
+        for (var j = 0; j < N; j++) {
+          tg[j] = (i < 0) ? REST : (j === i ? OPEN : CLOSED);
+          var on = (j === i), b = hits[j];
+          b.setAttribute('aria-expanded', on ? 'true' : 'false');
+          b.setAttribute('aria-label', b.dataset.title + (on ? ' Open full-size view' : ' Expand'));
+        }
+        go();
+      }
+      function rest() { if (!hovering && !stage.contains(document.activeElement)) setActive(-1); }
+
+      /* the artwork index in the gallery viewer (lbData) is on each strip */
+      function openWork(i) {
+        var btn = hits[i]; btn.focus({ preventScroll: true });     /* the viewer returns focus here when closed */
+        if (typeof openLb === 'function') openLb(Number(items[i].dataset.work));
+      }
+      items.forEach(function (it, i) {
+        var b = hits[i];
+        it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; setActive(i); } });
+        /* keyboard focus expands the strip; a tap/click also focuses the button, but that must wait for the click handler
+           (otherwise the first tap would already count as "open" and jump straight to the full-size viewer) */
+        b.addEventListener('focus', function () { var kb = true; try { kb = b.matches(':focus-visible'); } catch (e) {} if (kb) setActive(i); });
+        b.addEventListener('click', function () { if (active === i) openWork(i); else setActive(i); });
+        b.addEventListener('keydown', function (e) {
+          var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? N - 1 : -1;
+          if (n >= 0 && n < N) { e.preventDefault(); hits[n].focus(); }
+        });
+      });
+      stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; rest(); } });
+      stage.addEventListener('focusout', function (e) { if (!stage.contains(e.relatedTarget)) { setTimeout(rest, 0); } });
+      document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && !stage.contains(e.target)) setActive(-1); });
+
+      /* first paint + keep letters correct when the viewport or web fonts change */
+      paint(); stage.classList.add('ready');
+      window.addEventListener('resize', function () { paint(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { paint(); });
+
+      /* entrance: strips rise in one after another (skipped for reduced motion) */
+      if (!reduce && Element.prototype.animate) {
+        items.forEach(function (it, i) {
+          it.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }],
+                     { duration: 700, delay: 120 + i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
