@@ -1,26 +1,10 @@
 <!DOCTYPE html>
-<!--
-═══════════════════════════════════════════════════════════════════════
-  Jamal Samuel — LEGAL PAGE CONFIG SYSTEM v3.0
-  ───────────────────────────────────────────────────────────────────
-  HOW TO USE:
-  1. Scroll to the <script id="jl-config"> block below the <body> tag
-  2. Fill in ONLY the CONFIG values — nothing else needs editing
-  3. Set feature flags to true/false based on what the site uses
-  4. Save the file as legal.html in the client's site folder
-  5. That's it. The script populates everything automatically.
-  ───────────────────────────────────────────────────────────────────
-  DEPLOYMENT CHECKLIST:
-  [ ] CONFIG values filled (business name, phone, URL, location, date)
-  [ ] Feature flags set correctly (analytics, payments, whatsapp, etc.)
-  [ ] File saved as legal.html in client site root
-  [ ] "Do Not Sell" link added to index.html footer (US-facing sites)
-  [ ] Tested in light mode and dark mode
-  [ ] All WhatsApp buttons open correctly with client number
-═══════════════════════════════════════════════════════════════════════
--->
 <html lang="en" data-theme="light">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn-cookieyes.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://cdn-cookieyes.com; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://cdn-cookieyes.com https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://directory.cookieyes.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Start cookieyes banner -->
 <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/e0d130b04fadd524d28d39702e9f7bad/script.js"></script>
@@ -36,25 +20,25 @@
 </script>
 
 <!-- ══ META ═══════════════════════════════════════════ -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="page-title">Privacy Policy & Terms of Service</title>
-<meta name="description" id="page-desc" content="Privacy Policy and Terms of Service, written for Caribbean clients and compliant with Caribbean data protection laws.">
+<meta name="description" id="page-desc" content="Privacy Policy and Terms of Service, written for Caribbean clients and aligned with Caribbean data protection principles.">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://jamalsamuel.online/legal.html">
+<link rel="canonical" href="https://www.jamalsamuel.online/legal.html">
 
 <!-- ══ FAVICON ════════════════════════════════════════ -->
-<link rel="icon" type="image/webp" href="images/logo.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <!-- ══ BOOTSTRAP + ICONS ══════════════════════════════ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
 <!-- ══ GOOGLE FONTS ═══════════════════════════════════ -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 
 <style>
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
 /* ══════════ SITE STYLES (formerly css/style.css) ══════════ */
 /* ══════════════════════════════════════════════════
    JAMAL SAMUEL — BRAND IDENTITY CSS
@@ -1100,16 +1084,16 @@ html, body { overflow-x: hidden; max-width: 100%; }
   <section id="legal-disclaimer" class="m-3 legal-card">
   <h2>Legal Disclaimer</h2>
   <p>
-    This document is provided as a general compliance template and is intended for informational purposes only. 
+    This page is provided for information only. 
     It does not constitute legal advice and should not be relied upon as such. 
-    <span class="jl-biz"></span> is responsible for ensuring that its operations comply with all applicable laws and regulations 
+    <span class="jl-biz">Jamal Samuel</span> is responsible for ensuring that its operations comply with all applicable laws and regulations 
     in the jurisdictions in which it operates. For specific legal advice, consult a qualified attorney.
   </p>
 </section>
 
 <!-- ══ JURISDICTION STRIP ══════════════════════════════ -->
 <div class="jurisdiction-strip">
-  <span class="j-badge"><i class="bi bi-shield-check"></i> Caribbean Law Compliant</span>
+  <span class="j-badge"><i class="bi bi-shield-check"></i> Aligned with Caribbean Data Protection Principles</span>
   <p style="font-size: 0.9em; opacity: 0.8;">
   These standards are referenced as part of our commitment to best practices. This website is designed to align 
   with applicable legal frameworks but is not formally certified by regulatory authorities.
@@ -1125,7 +1109,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
        id="jl-logo-img"
        class="rounded-pill img-fluid shadow mx-auto brand-logo">
   <div>
-    <span style="font-weight:700;font-size:1rem;" class="jl-biz"></span>
+    <span style="font-weight:700;font-size:1rem;" class="jl-biz">Jamal Samuel</span>
   </div>
 </a>
     <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
@@ -1153,9 +1137,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
     <h1>Privacy Policy &amp; Terms of Service</h1>
     <div class="divider" style="margin:.75rem auto;"></div>
     <div class="legal-meta">
-      <span><i class="bi bi-calendar3"></i> Last updated: <span class="jl-date"></span></span>
-      <span><i class="bi bi-globe2"></i> <span class="jl-url"></span></span>
-      <span><i class="bi bi-geo-alt"></i> <span class="jl-location"></span></span>
+      <span><i class="bi bi-calendar3"></i> Last updated: <span class="jl-date">December 2026</span></span>
+      <span><i class="bi bi-globe2"></i> <span class="jl-url">www.jamalsamuel.online</span></span>
+      <span><i class="bi bi-geo-alt"></i> <span class="jl-location">Saint Lucia</span></span>
     </div>
     <div class="compliance-pills">
       <span id="pill-gdpr"   class="cpill cpill-blue"><i class="bi bi-patch-check-fill"></i> EU GDPR</span>
@@ -1226,13 +1210,13 @@ html, body { overflow-x: hidden; max-width: 100%; }
         <div class="legal-card" id="who-we-are">
           <div class="legal-card-icon"><i class="bi bi-building"></i></div>
           <h2>1. Who We Are <span class="j-flag flag-all">All Regions</span></h2>
-          <p>This website is owned and operated by <strong><span class="jl-biz"></span></strong>, a web design and digital services business based in Vieux Fort, <strong><span class="jl-location"></span></strong>. Jamal Samuel is the data controller for all personal data collected through this website.</p>
+          <p>This website is owned and operated by <strong><span class="jl-biz">Jamal Samuel</span></strong>, a web design and digital services business based in Vieux Fort, <strong><span class="jl-location">Saint Lucia</span></strong>. Jamal Samuel is the data controller for all personal data collected through this website.</p>
           <div class="legal-highlight">
-            <strong><span class="jl-biz"></span></strong><br>
-            📍 Based in Vieux Fort, Saint Lucia<br>
-            📱 <a href="https://wa.me/JL_WA_NUM" style="color:var(--gold,#c9a84c)">WhatsApp: <span class="jl-phone"></span></a><br>
-            ✉️ <span class="jl-email-line"></span><br>
-            🌐 <span class="jl-url"></span>
+            <strong><span class="jl-biz">Jamal Samuel</span></strong><br>
+            📍 Based in Cedar Heights, Vieux-Fort, Saint Lucia, LC12 201<br>
+            📱 <a href="https://wa.me/17587235872" style="color:var(--gold,#c9a84c)">WhatsApp: <span class="jl-phone">17587235872</span></a><br>
+            <span class="jl-email-line">✉️ jamalsamuel23@yahoo.com</span><br>
+            🌐 <span class="jl-url">www.jamalsamuel.online</span>
           </div>
         </div>
 
@@ -1247,19 +1231,29 @@ html, body { overflow-x: hidden; max-width: 100%; }
               <tr><th>Data Type</th><th>What It Includes</th><th>Purpose</th><th>Legal Basis</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Page visits</strong></td><td>Which pages were viewed, time spent</td><td>Improve website</td><td>Legitimate Interest</td></tr>
-              <tr><td><strong>Device type</strong></td><td>Mobile, tablet, or desktop — not device model or ID</td><td>Optimise design</td><td>Legitimate Interest</td></tr>
-              <tr><td><strong>Referral source</strong></td><td>How you arrived (Instagram, Google, direct link)</td><td>Understand marketing</td><td>Legitimate Interest</td></tr>
-              <tr><td><strong>Country / Region</strong></td><td>General location — not GPS or home address</td><td>Understand audience</td><td>Legitimate Interest</td></tr>
+              <tr><td><strong>Page visits</strong></td><td>Which pages were viewed, time spent</td><td>Improve website</td><td>Consent (cookie banner)</td></tr>
+              <tr><td><strong>Device type</strong></td><td>Mobile, tablet, or desktop — not device model or ID</td><td>Optimise design</td><td>Consent (cookie banner)</td></tr>
+              <tr><td><strong>Referral source</strong></td><td>How you arrived (Instagram, Google, direct link)</td><td>Understand marketing</td><td>Consent (cookie banner)</td></tr>
+              <tr><td><strong>Country / Region</strong></td><td>General location — not GPS or home address</td><td>Understand audience</td><td>Consent (cookie banner)</td></tr>
               <tr><td><strong>Button interactions</strong></td><td>Whether a WhatsApp button was clicked, which part of the page it was on, device type (mobile or desktop), and the time of the click</td><td>Measure conversions</td><td>Legitimate Interest</td></tr>
             </tbody>
           </table>
 
           <h3>Data You Provide Voluntarily</h3>
-          <p>This website has no account system or newsletter signup. You may share personal information with us in two ways:</p>
+          <p>This website has no account system. You may share personal information with us in three ways:</p>
           <ul>
             <li><strong>The demo request form.</strong> If you submit it, we receive your industry, your WhatsApp number, and, if you choose to give them, your email address and business name. The form is processed by Formspree (see Section 6). We use these details only to send you a relevant demo and to follow up about your request.</li>
-            <li><strong>WhatsApp.</strong> When you tap a WhatsApp button, you leave this website and enter WhatsApp's platform, governed by WhatsApp's own Privacy Policy. Any personal information you share there (your name, phone number, business details) is used by <span class="jl-biz"></span> solely to respond to your enquiry and provide our services.</li>
+            <li id="newsletter-data"><strong>The email newsletter.</strong> If you subscribe, we receive your email address and, if you choose to give it, your first name. Both are stored with our email provider, Kit (see Section 6). We use them to send you our emails. You can unsubscribe at any time.</li>
+            <li><strong>WhatsApp.</strong> When you tap a WhatsApp button, you leave this website and enter WhatsApp's platform, governed by WhatsApp's own Privacy Policy. Any personal information you share there (your name, phone number, business details) is used by <span class="jl-biz">Jamal Samuel</span> solely to respond to your enquiry and provide our services.</li>
+          </ul>
+
+          <h3 id="collection-notice">What is required, and why</h3>
+          <ul>
+            <li><strong>Demo request form.</strong> Your industry and WhatsApp number are required. Without them we cannot send you an example. Business name and email address are optional.</li>
+            <li><strong>Newsletter.</strong> Your email address is required. Without it we cannot subscribe you. First name is optional.</li>
+            <li><strong>WhatsApp.</strong> Messaging us is your choice. If you do not, we can't reply to you there.</li>
+            <li><strong>Further use.</strong> We use your details for the purpose you gave them. We will ask for your consent before using them for a different purpose, unless the law allows it without consent.</li>
+            <li><strong>Your choices.</strong> You may ask to see, correct or delete your details using the contact details on this page.</li>
           </ul>
 
           <h3>Data We Do NOT Collect</h3>
@@ -1342,7 +1336,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
               <tr><td><code>_ga_*</code></td><td>Google Analytics</td><td>Maintains session state for the GA4 property</td><td>2 years</td></tr>
             </tbody>
           </table>
-          <p style="font-size:.8rem;opacity:.7;">These cookies are only placed if you accept analytics via the CookieYes consent banner shown on your first visit. Declining or ignoring the banner means no analytics cookies are set and no tracking occurs. You may change your preference at any time by clearing cookies and revisiting.</p>
+          <p style="font-size:.8rem;opacity:.7;">These cookies are only placed if you accept analytics via the CookieYes consent banner shown on your first visit. Declining or ignoring the banner means no analytics cookies are set and Google Analytics does not run. Our cookie-free WhatsApp click count (see Section 6) still records the click. You may change your preference at any time by clearing cookies and revisiting.</p>
 
           <h3>Managing Your Cookie Preferences</h3>
           <p>You may control cookies at any time through your browser settings. Removing analytics cookies will not affect the usability of this website in any way. For instructions on managing cookies in your specific browser, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener" style="color:var(--gold,#c9a84c)">allaboutcookies.org</a>.</p>
@@ -1363,6 +1357,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <h3>Formspree</h3>
           <p>The demo request form is processed by Formspree, which receives the details you submit and forwards them to us by email. Formspree may process data in the United States. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener" style="color:var(--gold,#c9a84c)">Formspree Privacy Policy →</a></p>
 
+          <h3>Kit (email newsletter)</h3>
+          <p>Kit stores newsletter sign-ups and sends our emails. Kit may process data in the United States. <a href="https://kit.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">Kit Privacy Policy →</a></p>
+
           <h3>Google Apps Script (WhatsApp click counts)</h3>
           <p>When you tap a WhatsApp button, we record which page and section it was on, whether you were on mobile or desktop, and the time. This is sent to a Google Apps Script we control and stored in a Google Sheet. It sets no cookies and contains no name, phone number, or IP address that we store. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--gold,#c9a84c)">Google's Privacy Policy →</a></p>
           <h3>WhatsApp (Meta Platforms)</h3>
@@ -1370,8 +1367,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
           <p>
   By clicking the WhatsApp contact button, you will be redirected to WhatsApp, a service operated by Meta Platforms, Inc. 
-  WhatsApp and <span class="jl-biz"></span> act as independent data controllers. Any personal data you provide within WhatsApp 
-  is processed in accordance with WhatsApp’s Privacy Policy. <span class="jl-biz"></span> does not control how WhatsApp processes 
+  WhatsApp and <span class="jl-biz">Jamal Samuel</span> act as independent data controllers. Any personal data you provide within WhatsApp 
+  is processed in accordance with WhatsApp’s Privacy Policy. <span class="jl-biz">Jamal Samuel</span> does not control how WhatsApp processes 
   or stores your data once you leave this website.
             <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener" style="color:var(--gold,#c9a84c)">WhatsApp Privacy Policy →</a>
 </p>
@@ -1392,6 +1389,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
             <tbody>
               <tr><td>Google Analytics</td><td>United States</td><td>Standard Contractual Clauses (SCCs)</td></tr>
               <tr><td>WhatsApp / Meta</td><td>United States</td><td>SCCs + WhatsApp's own compliance framework</td></tr>
+              <tr><td>Kit</td><td>United States</td><td>Kit's own data protection terms</td></tr>
               <tr><td>Formspree</td><td>United States</td><td>Formspree's own data protection terms</td></tr>
             </tbody>
           </table>
@@ -1516,7 +1514,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
               We do not sell or share your personal information. Period.
             </div>
             <p style="margin-top:.85rem;margin-bottom:0;font-size:.78rem;">
-              <span class="jl-biz"></span> does not sell, rent, share, or disclose personal information to third parties for their own commercial purposes. No opt-out mechanism is required because there is nothing to opt out of. This statement satisfies the CCPA § 1798.120 disclosure requirement.
+              <span class="jl-biz">Jamal Samuel</span> does not sell, rent, share, or disclose personal information to third parties for their own commercial purposes. No opt-out mechanism is required because there is nothing to opt out of. This statement satisfies the CCPA § 1798.120 disclosure requirement.
             </p>
           </div>
 
@@ -1577,11 +1575,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
               <tr><td><strong>Barbados</strong></td><td>Data Protection Act 2019</td><td>Access, rectification, erasure, complaint to the Data Protection Commissioner</td></tr>
               <tr><td><strong>Cayman Islands</strong></td><td>Data Protection Act 2017</td><td>Access, rectification, erasure, restriction, portability, complaint to the Ombudsman</td></tr>
               <tr><td><strong>Bahamas</strong></td><td>Data Protection (Privacy) Act 2003</td><td>Access, correction, complaint to the Data Protection Commissioner</td></tr>
-              <tr><td><strong>Saint Lucia</strong></td><td>No comprehensive law (drafts in progress)</td><td>GDPR-equivalent protections applied voluntarily by this business</td></tr>
-              <tr><td><strong>Other OECS territories</strong></td><td>OECS harmonisation in progress</td><td>GDPR-equivalent protections applied voluntarily by this business</td></tr>
+              <tr><td><strong>Saint Lucia</strong></td><td>Data Protection Act (Cap. 8.18), partly in force since 31 January 2023</td><td>Rights under the provisions in force. Contact us and we will assist</td></tr>
+              <tr><td><strong>Other OECS territories</strong></td><td>OECS harmonisation in progress</td><td>We aim to follow the same core standards for all visitors</td></tr>
             </tbody>
           </table>
-          <p>Regardless of your specific territory, <span class="jl-biz"></span> applies GDPR-equivalent data protection standards to all visitors. If your territory has active legislation, you may also exercise your rights through that territory's designated authority. Contact us directly and we will assist you.</p>
+          <p>Regardless of your specific territory, <span class="jl-biz">Jamal Samuel</span> aims to follow the same core data protection standards for all visitors. If your territory has active legislation, you may also exercise your rights through that territory's designated authority. Contact us directly and we will assist you.</p>
         </div>
 
         <!-- ─── 12. COPPA ─────────────────────────── -->
@@ -1597,7 +1595,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
         <div class="legal-card" id="canspam">
           <div class="legal-card-icon"><i class="bi bi-envelope-check"></i></div>
           <h2>13. Commercial Email (CAN-SPAM Act) <span class="j-flag flag-us">US</span></h2>
-          <p>If <span class="jl-biz"></span> sends commercial email communications, we comply with the US CAN-SPAM Act. This means:</p>
+          <p>If <span class="jl-biz">Jamal Samuel</span> sends commercial email communications, we comply with the US CAN-SPAM Act. This means:</p>
           <ul>
             <li>We never use deceptive subject lines or sender information</li>
             <li>We identify every commercial message clearly as an advertisement where required</li>
@@ -1613,7 +1611,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
         <div class="legal-card" id="accessibility">
           <div class="legal-card-icon"><i class="bi bi-universal-access"></i></div>
           <h2>14. Web Accessibility <span class="j-flag flag-us">US / ADA</span></h2>
-          <p><span class="jl-biz"></span> is committed to making this website accessible to all users, including those with disabilities. This website is designed with the goal of meeting Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards 
+          <p><span class="jl-biz">Jamal Samuel</span> is committed to making this website accessible to all users, including those with disabilities. This website is designed with the goal of meeting Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards 
   to improve accessibility and usability for all users. These standards include:</p>
           <ul>
             <li>Descriptive alternative text on all meaningful images</li>
@@ -1634,7 +1632,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <table class="data-table">
             <thead><tr><th>Data Type</th><th>Retention Period</th><th>Reason</th></tr></thead>
             <tbody>
-              <tr><td>Google Analytics data</td><td>14 months, then auto-deleted by Google</td><td>GA4 default — we have set the minimum retention period</td></tr>
+              <tr><td>Google Analytics data</td><td>Up to 14 months, then deleted by Google</td><td>Retention setting in Google Analytics</td></tr>
+              <tr><td>Newsletter sign-ups</td><td>Until you unsubscribe or ask us to delete them</td><td>To send the emails you asked for</td></tr>
               <tr><td>Demo request form submissions</td><td>Up to 12 months, unless you become a client</td><td>To respond to and follow up on your request</td></tr>
               <tr><td>WhatsApp click counts</td><td>Up to 24 months</td><td>Aggregate conversion measurement; contains no personal identifiers</td></tr>
               <tr><td>WhatsApp conversations</td><td>Within WhatsApp's platform per their policy</td><td>We do not export or store chat logs externally</td></tr>
@@ -1671,13 +1670,13 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <p>You agree to use this website only for lawful purposes. You must not use this website in any way that is unlawful, harmful, fraudulent, misleading, defamatory, or that violates the rights of any third party. You must not attempt to gain unauthorised access to any part of this website or its underlying infrastructure.</p>
 
           <h3>Intellectual Property</h3>
-          <p>All content on this website (jamalsamuel.online) — including text, images, logos, graphics, design, layout, and code — is the intellectual property of <strong><span class="jl-biz"></span></strong> unless otherwise attributed. You may not reproduce, copy, modify, distribute, transmit, display, publish, or create derivative works from any content on this website without prior written permission from <span class="jl-biz"></span>.</p>
+          <p>All content on this website (jamalsamuel.online) — including text, images, logos, graphics, design, layout, and code — is the intellectual property of <strong><span class="jl-biz">Jamal Samuel</span></strong> unless otherwise attributed. You may not reproduce, copy, modify, distribute, transmit, display, publish, or create derivative works from any content on this website without prior written permission from <span class="jl-biz">Jamal Samuel</span>.</p>
 
           <h3>Accuracy of Information</h3>
-          <p><span class="jl-biz"></span> makes reasonable efforts to ensure all information on this website is accurate, current, and complete. However, we make no warranties or representations regarding the accuracy, completeness, or fitness for any particular purpose of the content. Prices, availability, product descriptions, and business hours are subject to change without notice.</p>
+          <p><span class="jl-biz">Jamal Samuel</span> makes reasonable efforts to ensure all information on this website is accurate, current, and complete. However, we make no warranties or representations regarding the accuracy, completeness, or fitness for any particular purpose of the content. Prices, availability, product descriptions, and business hours are subject to change without notice.</p>
 
           <h3>Website Services</h3>
-          <p>Work begins once we have agreed the scope of your project and received 50% of the setup fee. Build timelines start once we have received the content needed for your website. <span class="jl-biz"></span> reserves the right to decline any project at its sole discretion.</p>
+          <p>Work begins once we have agreed the scope of your project and received 50% of the setup fee. Build timelines start once we have received the content needed for your website. <span class="jl-biz">Jamal Samuel</span> reserves the right to decline any project at its sole discretion.</p>
           <p>All prices are in <strong>United States Dollars (USD)</strong> unless otherwise stated. Clients in Saint Lucia may pay in cash. Clients outside Saint Lucia pay by MoneyGram.</p>
 
           <h3>Minimum Term and Cancellations</h3>
@@ -1687,14 +1686,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <p>The setup fee is non-refundable. Monthly partnership fees are not refunded for months already started.</p>
 
           <h3>Ownership of Your Website</h3>
-          <p>Once your setup fee is paid in full, the website files built for you are yours. Until then, all designs, code, and copy remain the property of <span class="jl-biz"></span>. The monthly partnership fee covers hosting, updates, and support, not ownership of the build.</p>
+          <p>Once your setup fee is paid in full, the website files built for you are yours. Until then, all designs, code, and copy remain the property of <span class="jl-biz">Jamal Samuel</span>. The monthly partnership fee covers hosting, updates, and support, not ownership of the build.</p>
           
           <h3>External Links</h3>
-          <p>This website contains links to external platforms including WhatsApp, Instagram, and Facebook. These links are provided for your convenience. <span class="jl-biz"></span> is not responsible for the content, privacy practices, or terms of any external website. Accessing external links is at your own risk.</p>
+          <p>This website contains links to external platforms including WhatsApp, Instagram, and Facebook. These links are provided for your convenience. <span class="jl-biz">Jamal Samuel</span> is not responsible for the content, privacy practices, or terms of any external website. Accessing external links is at your own risk.</p>
 
           <h3>Limitation of Liability</h3>
-          <p>To the fullest extent permitted by applicable law, <span class="jl-biz"></span> and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website — including but not limited to loss of revenue, loss of data, or loss of business opportunity — even if we have been advised of the possibility of such damages.</p>
-          <p>Our total liability to you for any claim arising from use of this website shall not exceed the amount you paid to <span class="jl-biz"></span> in the 12 months preceding the claim, or USD $100, whichever is greater.</p>
+          <p>To the fullest extent permitted by applicable law, <span class="jl-biz">Jamal Samuel</span> and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website — including but not limited to loss of revenue, loss of data, or loss of business opportunity — even if we have been advised of the possibility of such damages.</p>
+          <p>Our total liability to you for any claim arising from use of this website shall not exceed the amount you paid to <span class="jl-biz">Jamal Samuel</span> in the 12 months preceding the claim, or USD $100, whichever is greater.</p>
 
           <h3>Service Availability</h3>
 <p>
@@ -1707,21 +1706,21 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <p>This website is provided "as is" and "as available" without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that this website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
 
           <h3>Governing Law and Jurisdiction</h3>
-          <p>These Terms of Service are governed by and construed in accordance with the laws of <strong><span class="jl-location"></span></strong>, without regard to its conflict of law provisions. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts of <span class="jl-location"></span>, except where mandatory local consumer protection laws in your jurisdiction require otherwise.</p>
+          <p>These Terms of Service are governed by and construed in accordance with the laws of <strong><span class="jl-location">Saint Lucia</span></strong>, without regard to its conflict of law provisions. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts of <span class="jl-location">Saint Lucia</span>, except where mandatory local consumer protection laws in your jurisdiction require otherwise.</p>
 
           <h3>Severability</h3>
           <p>If any provision of these Terms of Service is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be modified to the minimum extent necessary to make it enforceable, or severed if modification is not possible, and the remaining provisions shall continue in full force and effect.</p>
 
           <h3>Indemnification</h3>
 <p>
-  You agree to indemnify, defend, and hold harmless <span class="jl-biz"></span>, its owners, affiliates, and service providers 
+  You agree to indemnify, defend, and hold harmless <span class="jl-biz">Jamal Samuel</span>, its owners, affiliates, and service providers 
   from and against any claims, liabilities, damages, losses, and expenses, including legal fees, arising out of or 
   in any way connected with your use or misuse of this website, your violation of these terms, or your violation of 
   any applicable laws or regulations.
 </p>
           <h3>Force Majeure</h3>
 <p>
-  <span class="jl-biz"></span> shall not be held liable for any failure or delay in performance resulting from events beyond its 
+  <span class="jl-biz">Jamal Samuel</span> shall not be held liable for any failure or delay in performance resulting from events beyond its 
   reasonable control, including but not limited to natural disasters, acts of government, internet outages, 
   third-party service failures, or other unforeseen circumstances.
 </p>
@@ -1734,7 +1733,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <p>We reserve the right to update this Privacy Policy and Terms of Service at any time. When we make changes, we will update the "Last updated" date at the top of this page.</p>
           <p>For material changes — particularly those that affect how we process personal data or limit your rights — we will make reasonable efforts to notify users proactively, which may include a notice on the website homepage or, where applicable, a direct notification via WhatsApp.</p>
           <p>Your continued use of this website after any changes have been posted constitutes your acceptance of the revised policy. If you do not agree to the revised terms, you should discontinue use of this website.</p>
-          <p>We recommend reviewing this page periodically. The most current version will always be available at <strong><span class="jl-url"></span>/legal.html</strong>.</p>
+          <p>We recommend reviewing this page periodically. The most current version will always be available at <strong><span class="jl-url">www.jamalsamuel.online</span>/legal.html</strong>.</p>
         </div>
 
         <!-- ─── 19. CONTACT ───────────────────────── -->
@@ -1744,14 +1743,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
           <p>To exercise any of your privacy rights, ask a question about this policy, report an accessibility issue, or raise a data protection concern — contact us directly. We take all requests seriously and will respond without undue delay, consistent with applicable Caribbean data protection laws.</p>
           <p>Please state clearly in your message which right you wish to exercise and which jurisdiction's law you are relying on. This helps us process your request correctly and promptly.</p>
           <div class="contact-card">
-            <h4><span class="jl-biz"></span></h4>
+            <h4><span class="jl-biz">Jamal Samuel</span></h4>
             <p>Send us a message on WhatsApp and we will respond during business hours — Monday to Friday, 8 AM to 6 PM, and Saturday, 10 AM to 2 PM (AST).</p>
-            <a href="https://wa.me/JL_WA_NUM?text=I%20have%20a%20privacy%20rights%20request%20regarding%20your%20website">
+            <a href="https://wa.me/17587235872?text=I%20have%20a%20privacy%20rights%20request%20regarding%20your%20website">
               <i class="bi bi-whatsapp"></i> Contact Us on WhatsApp
             </a>
           </div>
           <p style="text-align:center;font-size:.78rem;opacity:.55;margin-top:1rem;">
-            This Privacy Policy was last reviewed and updated: <strong><span class="jl-date"></span></strong>.<br>
+            This Privacy Policy was last reviewed and updated: <strong><span class="jl-date">December 2026</span></strong>.<br>
             Website designed and built by <a href="https://jamalsamuel.online/" style="color:var(--gold,#c9a84c)">Jamal Samuel</a> · Saint Lucia, Caribbean.
           </p>
         </div>
@@ -1765,7 +1764,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <footer>
   <div class="container">
     <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>© <span id="footer-year"></span> <span class="jl-biz"></span>. All rights reserved.</span>
+      <span>© <span id="footer-year"></span> <span class="jl-biz">Jamal Samuel</span>. All rights reserved.</span>
       <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
         <!-- CCPA Required Footer Link — auto-hidden if targetsUS = false -->
         <a id="ccpa-footer-link" href="#ccpa-rights" style="font-size:.75rem;opacity:.55;color:inherit;text-decoration:none;">Do Not Sell or Share My Personal Information</a>
@@ -1776,12 +1775,12 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </footer>
 
 <!-- ══ WHATSAPP FLOAT ═══════════════════════════════════ -->
-<a href="https://wa.me/JL_WA_NUM?text=Hi%20I%20have%20a%20question" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/17587235872?text=Hi%20I%20have%20a%20question" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
 
 <!-- ══ SCRIPTS ══════════════════════════════════════════ -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 <script>
 /* ── Theme Engine ──────────────────────────────────── */
 const html  = document.documentElement;
@@ -1791,13 +1790,12 @@ function getInitialTheme() {
   try { saved = localStorage.getItem(STORE); } catch (e) {}
   if (saved) return saved;
   const h = new Date().getHours();
-  return (h >= 19 || h < 6) ? 'dark' : 'light';
+  return (h >= 18 || h < 6) ? 'dark' : 'light';
 }
 let current = getInitialTheme();
 function applyTheme(t) {
   current = t;
   html.setAttribute('data-theme', t);
-  try { localStorage.setItem(STORE, t); } catch (e) {}
   const dark = t === 'dark';
   const icon  = document.getElementById('themeIcon');
   const iconM = document.getElementById('themeIconMob');
@@ -1805,7 +1803,7 @@ function applyTheme(t) {
   if (iconM) iconM.className = dark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
 }
 applyTheme(current);
-const toggle = () => applyTheme(current === 'light' ? 'dark' : 'light');
+const toggle = () => { applyTheme(current === 'light' ? 'dark' : 'light'); try { localStorage.setItem(STORE, current); } catch (e) {} };
 document.getElementById('themeToggle')    ?.addEventListener('click', toggle);
 document.getElementById('themeToggleMob') ?.addEventListener('click', toggle);
 
@@ -1851,10 +1849,10 @@ const CONFIG = {
   businessName   : "Jamal Samuel",           // Client's trading name
   businessPhone  : "17587235872",                 // WhatsApp number — digits only, no spaces
   businessEmail  : "jamalsamuel23@yahoo.com",   // Business email — leave "" if none
-  businessAddress: "Vieux-Fort, Saint Lucia",       // Physical address or "Based in X, Y"
-  websiteURL     : "jamalsamuel.online",         // Domain — no https://
+  businessAddress: "Cedar Heights, Vieux-Fort, Saint Lucia, LC12 201",       // Physical address or "Based in X, Y"
+  websiteURL     : "www.jamalsamuel.online",         // Domain — no https://
   location       : "Saint Lucia",                 // Island / Country (for governing law)
-  policyDate     : "October 2026",                // Month Year of this policy version
+  policyDate     : "December 2026",                // Month Year of this policy version
 
   // ── Business Hours (shown in contact section) ──────────────────
   businessHours  : "Monday – Friday, 8 AM – 6 PM; Saturday, 10 AM – 2 PM (AST)",
@@ -1934,10 +1932,10 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ── 2. Page meta ────────────────────────────────────────────── */
   document.title = `Privacy Policy & Terms of Service — ${C.businessName}`;
   const metaDesc = document.getElementById('page-desc');
-  if (metaDesc) metaDesc.content = `Privacy Policy and Terms of Service for ${C.businessName}, written for Caribbean clients and compliant with Caribbean data protection laws.`;
+  if (metaDesc) metaDesc.content = `Privacy Policy and Terms of Service for ${C.businessName}, written for Caribbean clients and aligned with Caribbean data protection principles.`;
 
   /* ── 3. WhatsApp links — update all wa.me URLs ───────────────── */
-  document.querySelectorAll('a[href*="JL_WA_NUM"]').forEach(a => {
+  document.querySelectorAll('a[href*="17587235872"]').forEach(a => {
     a.href = a.href.replace('JL_WA_NUM', C.businessPhone);
   });
   // Also catch any WhatsApp links that were already partially built
